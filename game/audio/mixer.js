@@ -286,8 +286,16 @@ const soundscape=(()=>{
    let r=tracks[k];
    if(!r&&!target)return;
    if(!r){
-     const el=new Audio('game/audio/'+k+'.mp3');el.volume=0;el.loop=isLoop(k);
+     // Only the title and six museum scores have alternate recordings.
+     const alternate=k==='theme'||Object.values(roomScores).includes(k);
+     const original='game/audio/'+k+'.mp3';
+     const el=new Audio(alternate?'game/audio/whitmore/'+k+'.mp3':original);
+     el.volume=0;el.loop=isLoop(k);
      r=tracks[k]={el,job:null,goal:0,rest:0};
+     if(alternate)el.addEventListener('error',()=>{
+       el.src=original;
+       if(r.goal>0)el.play().catch(blocked);
+     },{once:true});
      if(allTracks.includes(k))el.ontimeupdate=()=>{
        if(k===desk&&!el.paused&&zone==='puzzle'&&Date.now()-lastSave>7000)bookmark();
      };
@@ -453,12 +461,12 @@ const soundscape=(()=>{
    button(actions,'Back to settings',back,'closeMix');
  }
  const items={
-   reprise:'Grand Hall · Reprise',canopy:'Beneath the Glass',strata:'The Long Gallery',
-   tide:'The Turning Tide',ink:'Letters Kept',boxes:'Odds and Ends',
+   reprise:'Grand Hall · The Lamp in the Window',canopy:'Beneath the Glass',strata:'A World Before Us',
+   tide:'The Turning Tide',ink:'Letters Kept',boxes:'Forgotten Treasures',
    hall:'Grand Hall · Room tone',garden:'Conservatory · Fountain',woodhall:'Natural History · Room tone',
    harbor:'Maritime · Harbor',rain:'Archives · Rain',rafters:'Storeroom · Rafters',
    dust:'Dust in the Afternoon Light',glass:'Under Glass',quay:'Along the Quay',
-   vellum:'The Reading Room',theme:'The Curator’s Secret',mix:'Puzzle music with fountain'
+   vellum:'The Reading Room',theme:'Whitmore at Dusk',mix:'Puzzle music with fountain'
  };
  function labStatus(){
    if(!$('playing'))return;
