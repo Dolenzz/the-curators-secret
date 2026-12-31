@@ -1,0 +1,67 @@
+/* A loose object over the newly restored Hall, then the bound field journal. */
+#panel.newDiscovery{display:grid;place-items:center;background:radial-gradient(ellipse,#071714a8,#040f10f0);backdrop-filter:blur(4px)}
+.newDiscovery article{text-shadow:0 3px 14px #000;display:grid;justify-items:center}
+.newDiscovery small{font-size:25px;letter-spacing:6px;color:#f4c579}
+.newDiscovery h2{font:60px Georgia;margin:20px 0 35px}
+.newDiscovery p{width:830px;min-height:88px;margin:28px auto 36px;line-height:1.45}
+.newDiscovery footer{display:flex;gap:24px}
+#panel.newDiscovery button{margin:0;width:auto;padding:20px 54px;font-size:31px}
+#panel #openFind{background:linear-gradient(#fff2b9,#d79743);color:#361c0d;box-shadow:inset 0 0 0 4px #ffda87,inset 0 0 0 6px #945a20,0 0 35px #edb65435}
+.relic{position:relative;width:700px;height:455px;display:grid;place-items:center;filter:drop-shadow(0 18px 15px #10040177);text-shadow:none;text-align:center}
+.relic>div{position:relative;display:grid;place-items:center;align-content:space-evenly;transform:rotate(-5deg);border:2px solid #bfa66d}
+.relic i{font:italic 37px Georgia}
+.relic .enamel{width:190px;filter:drop-shadow(0 5px 4px #0005)}
+.relic .albumCover{width:362px;height:440px;transform:rotate(6deg);color:#f1d194;background:linear-gradient(90deg,#143b30,#326046 6%,#082718 9%,transparent 12%),radial-gradient(#357058,#10382b);border:7px double #b99656;box-shadow:inset 0 0 0 12px #143a2f,inset 0 0 0 14px #ac9761,4px 6px #e9cd98,7px 10px #173d30}
+.relic .albumCover i{font-size:31px}
+.relic .envelope{width:595px;height:348px;background:linear-gradient(30deg,#e6ca95,#ffefc7);border:6px double #977243;overflow:hidden}
+.envelope:before,.envelope:after,.envelope span:first-child{content:"";position:absolute;inset:0;background:linear-gradient(#fff1cd,#e1bf85);clip-path:polygon(0 0,100% 0,50% 60%)}
+.envelope:before{background:#947346;clip-path:polygon(0 0,50% 51%,100% 0,100% 2%,50% 52%,0 2%,0 98%,40% 46%,60% 46%,100% 98%,100% 100%,60% 47%,40% 47%,0 100%)}
+.envelope:after{background:linear-gradient(#957546,#c1985c);clip-path:polygon(0 0,100% 0,100% 3%,50% 64%,0 3%)}
+.envelope span:first-child{z-index:1}
+.envelope i{position:absolute;bottom:26px;color:#64462f}
+.seal{display:grid;place-items:center;color:#ffcc8c;width:108px;height:105px;font:italic 65px Georgia;background:radial-gradient(#b13320,#77140c 56%,#ee7645 62%,#942413 66%);border:5px ridge #b13c23;border-radius:53% 47% 54% 46%;box-shadow:0 6px 10px #4b130669;z-index:2}
+.envelope .seal{margin-top:35px}
+.relic .stub{width:482px;height:402px;border:10px double #90532e;background:linear-gradient(120deg,#f2d294,#ffeece,#dbb172);color:#583119}
+.relic .stub small{color:#7d4525;font-size:21px}
+.relic .stub i{font-size:27px;border-top:3px dashed #ae804b;width:100%;padding-top:12px}
+.relic .brassPlate{width:548px;height:357px;background:linear-gradient(117deg,#925925,#f9d58c,#c18843 47%,#ffe0a2 68%,#9c5e25);box-shadow:inset 0 0 26px #5e2f13;border:12px ridge #ce9b55;color:#482512;border-radius:28px;text-shadow:0 2px #ffdc99}
+.relic .brassPlate small{color:#502b16}
+.relic .stepPlate{height:300px}
+#fieldBook{width:1640px}
+#fieldBook .findBook{width:100%;height:892px;animation:none;box-shadow:0 9px 0 #bda075,0 17px 0 #361b10,0 24px 54px #130900cf,0 0 0 3px #bf9149}
+#fieldBook article{min-height:0;padding:40px 66px;transform-origin:left center}
+#fieldBook article:first-child{transform-origin:right center}
+#fieldBook .prose{font-size:28px;line-height:1.31}
+#fieldBook .prose.introPage{font-size:27px;line-height:1.28}
+#fieldBook blockquote{margin:18px 25px;color:#856134;font-size:24px}
+#fieldBook nav{display:flex;justify-content:center;align-items:center;margin-top:35px;gap:20px}
+#fieldBook nav button{min-width:260px;width:auto;margin:0;padding:15px 32px;font-size:26px}
+#fieldBook nav button:disabled{opacity:.7;color:#dccbac;background:#132d2c}
+#fieldBook nav #contents{color:#ffd788}
+#fieldBook .directory,#fieldBook .recap{text-align:left;justify-content:flex-start;padding-top:61px}
+#fieldBook .hand{font:28px/1.29 'Segoe Print','Segoe Script',Georgia;color:#25483e}
+#fieldBook .hand p{margin:0 0 14px}
+#fieldBook .recap{padding-inline:54px}
+#fieldBook .hand{line-height:1.25}
+#fieldBook .hand p:last-child{margin-bottom:0}
+#panel #fieldBook .bookRow{display:flex;gap:18px;align-items:center;width:100%;text-align:left;color:#3c2116;box-shadow:none;border:none;border-top:1px solid #c09b64;background:none;border-radius:0;padding:13px 0;min-height:112px;font-size:31px}
+#fieldBook .bookRow:is(:hover,:focus-visible){background:#d1ae6540;filter:none}
+.bookRow em{display:block;margin-top:7px;font-size:23px}
+.bookRow .relic{width:112px;height:76px;filter:drop-shadow(1px 3px 2px #2c10054d)}
+.bookRow .relic>div{position:absolute;scale:.175}
+.bookRow b,#dock .hasMail{background:linear-gradient(110deg,#dfa43c,#ffe396,#da992c);color:#40250b;clip-path:polygon(0 0,100% 0,100% 100%,50% 81%,0 100%);border-radius:0;margin-left:auto;font:600 19px 'Segoe UI';padding:8px 12px 20px}
+#dock .hasMail{padding:6px 10px 16px;margin:-9px 0 -6px}
+#fieldBook .bookHint{font:italic 25px/1.4 Georgia;color:#765330;margin-top:25px}
+.scribble{font:27px/1.4 'Segoe Print',Georgia;color:#6b482c;transform:rotate(3deg);margin:0 30px}
+#fieldBook .keepsake>.relic{width:100%}
+#panel:has(#extras) article{padding:30px 50px}
+#panel:has(#extras) button{padding-block:13px;margin-block:12px}
+@media(prefers-reduced-motion:no-preference){
+ #panel.newDiscovery{animation:bookDim .65s ease-out}
+ .newDiscovery .relic{animation:liftFind 1.42s cubic-bezier(.18,.72,.23,1) both}
+ .newDiscovery p{animation:bookDim .7s .7s both}
+ #dock .hasMail{animation:markUnread 3s ease-in-out infinite}
+ @keyframes bookDim{from{opacity:0}}
+ @keyframes liftFind{from{opacity:0;transform:translateY(160px) scale(.42) rotate(-14deg)}70%{transform:translateY(-10px) scale(1.03)}}
+ @keyframes markUnread{50%{transform:translateY(5px);filter:brightness(1.16)}}
+}

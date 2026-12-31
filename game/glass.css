@@ -1,0 +1,102 @@
+.binding{position:absolute;inset:84px 185px 78px;display:flex;padding:20px 24px;background:linear-gradient(100deg,#5b2018,#8e4330,#441818);border-radius:30px;border:3px solid #bf8947;box-shadow:0 20px 58px #000d,inset 0 0 0 8px #501912,inset 0 0 0 10px #b98349;color:#42291a}
+.binding article{position:relative;width:50%;padding:48px 51px 36px;border:6px double #b3834d;box-shadow:0 5px 0 #c39860,0 9px 0 #724520;background:linear-gradient(90deg,#e4ba80,#f7dcae 6%,#fff0d0 66%,#f7dfb4 91%,#c2996a);border-radius:18px 6px 6px 18px}
+.binding article:before{content:'';position:absolute;inset:12px;border:1px solid #ab783e94;border-radius:10px;pointer-events:none}
+.binding .g-rightPage{background:linear-gradient(90deg,#b98d56,#f6dfb7 8%,#fff0d0 62%,#f4d7a4 96%,#e5bb86);border-radius:6px 18px 18px 6px}
+.binding h2{font-size:47px;margin:13px auto 22px;font-weight:bold}
+.binding small{font-size:20px;color:#875024;letter-spacing:3px}
+.binding button{color:#ffebbe;font-size:24px;padding:13px 12px;margin:0}
+.g-files{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.g-files button{font-size:23px;padding:12px 5px}
+.g-files [aria-pressed=true]{background:linear-gradient(#913f2b,#592117)}
+.g-files button:disabled{box-shadow:none;background:#eed2a0;color:#664229;border:1px dashed #9f673c;opacity:.92}
+.g-paperSlip{margin:20px 0 0;background:linear-gradient(155deg,#fff6de,#f6deb0);border:1px solid #c49352;padding:23px 28px;text-align:left;box-shadow:1px 5px 13px #522d1238}
+.binding h3{font-size:32px;margin:0 0 16px;color:#783320}
+.g-documentBody{font:27px/1.37 Georgia}
+.g-documentBody p{margin:12px 0 0}
+.g-documentBody table{font:600 23px/1.5 'Segoe UI';width:100%;border-collapse:collapse;margin:13px 0}
+.g-documentBody td{border-bottom:1px solid #b37b42;padding:4px 6px}
+.g-searchHall,.g-journalFooter{position:absolute;bottom:40px;left:51px;right:51px;width:calc(100% - 102px)}
+.g-journalFooter{display:flex;gap:18px;align-items:center}
+.g-journalFooter button{width:195px}
+.g-journalFooter label{flex:1;font:23px Georgia}
+.binding select{background:#fff2cf;color:#2e2a1c;border:1px solid #9a632e;border-radius:6px;font:25px Georgia;padding:9px}
+.g-assistance{font-size:22px}
+.g-caseBody{font:27px/1.35 Georgia}
+.g-caseBody p{margin:14px 0}
+.g-caseBody label{display:flex;justify-content:space-between;align-items:center;margin:13px 0;font-size:26px}
+.g-caseBody label select{width:53%}
+.g-caseBody .choices{display:flex;gap:12px;margin:14px 0}
+.g-caseBody button{font-size:25px}
+.g-caseBody button.secondary{background:#efe0bc;border:1px solid #97562e;color:#6f331b;box-shadow:none}
+#guidance{font:24px/1.3 'Segoe UI';background:#f3d9a9;border-left:4px solid #894729;text-align:left;padding:14px 16px;margin-top:18px}
+#portraits{display:flex;justify-content:center;gap:36px;margin-bottom:18px}
+#portraits figure{margin:0;font:italic 23px Georgia}
+#portraits i{display:block;background:url(../Concepts/01/art/journal.png) -311px -236px/1672px 941px;width:232px;height:281px;margin-bottom:8px;border:1px solid #9d6c30}
+#portraits figure+figure i{background-position:-560px -236px}
+#savemsg{position:absolute;bottom:18px;width:100%;font:22px 'Segoe UI';text-shadow:0 1px 3px black}
+.g-caseBody .letter{text-align:left;font:italic 28px/1.4 Georgia;padding:8px 22px;border-block:1px solid #a57748}
+
+.g-caseBody h3{margin:0 0 8px}
+.g-caseBody p{margin:9px 0}
+.g-caseBody label{margin:10px 0}
+.g-caseBody .choices{margin:10px 0}
+.g-caseBody #guidance{margin-top:10px;padding:10px 14px}
+.g-caseBody .choices button{padding:11px 9px}
+.g-caseBody{max-height:578px;overflow-y:auto;padding:0 5px}
+.g-paperSlip{padding:18px 22px;margin-top:14px;max-height:389px;overflow-y:auto}
+.g-documentBody{line-height:1.31}
+#docCount{border:0;box-shadow:none;font:600 20px 'Segoe UI';color:#875024;background:transparent;letter-spacing:3px;padding:0}
+#docCount:hover{color:#783320;text-decoration:underline}
+.g-caseBody .letter{font-size:26px}
+
+#portraits{margin-bottom:10px}
+#portraits i{height:246px;width:205px;background-size:1471.36px 828.08px;background-position:-274px -208px}
+#portraits figure+figure i{background-position:-493px -208px}
+.g-caseBody{max-height:590px}
+
+#feature{position:absolute;inset:0}
+#home #volumes{width:625px;gap:4px}
+#home #volumes button{font-size:23px}
+#home #list button,#home #visit,#home #green,#home #secondCase,#home #openCase{margin:9px auto;padding:12px 22px;width:510px;font-size:25px}
+#home #green{background:linear-gradient(#44633f,#143727)}
+#home.six h1{font-size:66px}
+#home.six .title em{font-size:30px}
+#home.six #list button{padding:10px 24px}
+.garden,.glassArt,.glassArt>div,.recall{position:absolute;inset:0}
+.glassArt{background:center/cover url(glass/old.png)}
+.glassArt>div{background:center/cover url(glass/full.png);opacity:0;transition:opacity 1s}
+.glassArt .lit{opacity:1}
+#zone0{mask-image:linear-gradient(black 17%,transparent 30%),linear-gradient(90deg,transparent 23%,black 37% 58%,transparent 70%);mask-composite:add;clip-path:polygon(0 0,100% 0,100% 56%,0 62%)}
+#zone1{mask-image:linear-gradient(90deg,black 28%,transparent 34%),linear-gradient(transparent 17%,black 25%);mask-composite:intersect}
+#zone2{mask-image:radial-gradient(ellipse 36% 42% at 52% 88%,black 73%,transparent 96%)}
+#zone3{mask-image:linear-gradient(90deg,transparent 60%,black 75%),linear-gradient(transparent 8%,black 20%);mask-composite:intersect}
+.garden button{position:absolute;width:260px;top:18px;left:35px}
+#look{left:auto;right:35px}
+#inspect{left:148px;top:630px;font-size:25px}
+.gtray{position:absolute;bottom:32px;left:125px;width:1670px;background:#092e2cf5;border:4px double #e2b665;padding:22px;display:grid;grid-template-columns:360px 1fr;align-items:center;border-radius:16px}
+.summary{grid-row:span 2}
+#gardenWorks{display:flex;gap:16px}
+#gardenWorks button{position:static;margin:0;flex:1}
+#gardenWorks span{display:block;font:22px Segoe UI;color:#efd28b}
+#noticeG{font:22px Segoe UI;margin-top:14px}
+.garden.quiet :is(#inspect,.gtray,#exitG){display:none}
+.garden.quiet #look{opacity:.2}
+.recall{background:linear-gradient(90deg,#08252240,#05121670),center/cover url(../Concepts/01/art/arrival.png)}
+.recall article{position:absolute;left:140px;top:65px;background:#082b2af5;border:6px double #efc77c;width:830px;padding:45px 60px;text-align:left;font:28px/1.38 Georgia}
+blockquote{color:#ffda98;font-size:25px}
+#zoom{background:#051c1ce8;padding:36px 140px;height:100%;font-size:26px}
+#zoom img{height:805px;display:block;margin:0 auto 18px}
+#zoom button{width:350px}
+#magnify{padding:5px;margin:5px auto;width:450px}
+#magnify img{width:100%;display:block}
+.cut{background:url(glass/plate.png) left top/auto 100%;height:224px;width:264px;margin:auto}
+.g-caseBody #advice{font:24px/1.27 Segoe UI;padding:12px;background:#efd6a2}
+.warning{position:absolute;bottom:0}
+
+.g-paperSlip .g-documentBody{font-size:25px}
+.g-files button{font-size:22px}
+.g-paperSlip:has(#magnify){max-height:440px}
+#magnify{width:375px}
+.cut{width:236px;height:199px}
+.garden #gardenWorks button:disabled{opacity:.93}
+

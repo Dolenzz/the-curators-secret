@@ -1,0 +1,19 @@
+#home #volumes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:584px;margin-top:9px}
+#home #volumes button{font-size:22px;padding:8px 3px}
+#home.six .title em{font-size:25px}
+#home.six h1{font-size:60px}
+#home.six hr{margin:7px auto}
+#home #list button,#home #visit,#home #green,#home #secondCase,#home #openCase{width:535px;margin:8px auto}
+#home .links{display:flex;width:510px;margin:auto}
+#home .links button{color:#ffdf99;text-shadow:0 2px 4px black;font-size:24px}
+.album{position:absolute;inset:42px 86px;background:linear-gradient(112deg,#153f38fa,#092221fc);border:8px double #bb9559;box-shadow:0 12px 30px #0009;padding:30px 42px}
+.album header{display:flex;align-items:center;justify-content:space-between;margin:0 0 24px}
+.album h2,.album button{margin:0}
+#returnList{width:245px;font-size:26px}
+#sheets{display:grid;grid-template-columns:repeat(8,1fr);gap:15px}
+#sheets button{height:192px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px;gap:9px;font-size:21px}
+#sheets button:has(canvas){color:#3b261a;background:radial-gradient(#fff6df,#edce99);box-shadow:inset 0 0 0 4px #ab7942,0 4px 9px #0006}
+#sheets canvas{width:116px;height:116px;image-rendering:pixelated;filter:drop-shadow(0 4px 2px #49200933)}
+#sheets strong{font:34px Georgia;color:#f6d08b}
+#sheets span{min-height:44px;display:grid;align-items:center}
+

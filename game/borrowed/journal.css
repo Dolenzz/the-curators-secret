@@ -1,0 +1,327 @@
+/* Unscaled single-column journal above the current room. */
+#wall,#wallDetail{padding:0;margin:auto;max-width:none;max-height:none;border:0;background:transparent;color:#ffedc7;user-select:text}
+#wall{width:100vw;height:100dvh;overflow:hidden;font:17px/1.48 Georgia,serif;--edge:#cbac7277;--gold:#efcf92;--cream:#fff1d5}
+#wall::backdrop{background:rgba(2,22,20,.46)}
+#wallDetail::backdrop{background:#061814ce}
+#wall .paperScroll{height:100%;overflow:auto;scrollbar-color:#b39964 #102a26;outline:none;padding-bottom:4vh;overscroll-behavior:contain}
+#wall :where(p,h2,h3,figure){margin:0}
+#wall h2,#wall h3{font:normal 34px/1.14 Georgia;letter-spacing:0;text-wrap:balance}
+#wall small{display:block;font:700 11px/1.5 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:1.9px;color:#ecc683}
+#wall button{display:inline-flex;width:auto;align-items:center;justify-content:center;gap:8px;padding:10px 15px;box-shadow:none;color:inherit;text-shadow:none;background:transparent;border:1px solid var(--edge);border-radius:5px;font:17px/1.25 Georgia;margin:0;cursor:pointer}
+#wall button:focus-visible{outline:3px solid #eb964a;outline-offset:2px}
+#wall button:hover:not(:disabled){filter:none;background:#bea66d26}
+#wall button.primary{background:linear-gradient(#ffeac2,#dfb370);color:#193630;font-weight:bold}
+#wall button.primary:hover{background:#ffe5ad}
+#wall button:disabled{opacity:.4;cursor:default}
+#wall :where(button,.wax)>svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#wall footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#wall .journal{width:min(840px,94%);margin:clamp(20px,4vh,50px) auto 0;box-shadow:0 16px 55px #100d08ba,0 2px 5px #150e0888;position:relative}
+#wall .tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;justify-content:space-between;background:linear-gradient(100deg,#0b3430,#16443b);padding:8px 18px;box-shadow:inset 0 0 0 1px #e3c9888c,0 3px 6px #3f220c28;border-bottom:2px solid #aa8546}
+#wall .tools button{padding:8px 11px;color:#ffe6b6;border-color:transparent;font-size:16px}
+#wall .tools .counter{margin-right:auto;font:15px Georgia;color:#eedbb9;border-left:1px solid #d3a76780;padding-left:17px}
+#wall .tools #wallExit,#wall .tools #typeSize{border-color:var(--edge)}
+
+#wall .sheet{background:radial-gradient(ellipse at top center,#fffaf0aa,transparent 70%),linear-gradient(90deg,#ead9b9,#f9efda 6%,#fff6e2 50%,#f9edd1 94%,#e5d1aa);position:relative;color:#352714;padding:38px clamp(38px,8vw,92px) 30px;border:1px solid #dab97b}
+#wall .sheet:before,#wall .sheet:after{content:'';position:absolute;inset:13px 13px 14px;pointer-events:none;border:1px solid #aa804185}
+#wall .sheet:after{inset:17px 17px 18px;border-color:#ac854536}
+#wall .heading{text-align:center}
+#wall .heading small{color:#8e5e31;font-size:11px;letter-spacing:2px}
+#wall .heading h2{font-size:clamp(35px,3.7vw,48px);margin:10px 0 7px;color:#143e32;letter-spacing:-.7px}
+#wall .orn{display:flex;justify-content:center;align-items:center;gap:17px;color:#91682d;margin:0 auto 14px}
+#wall .orn:after,#wall .orn:before{content:'';width:27%;height:1px;background:linear-gradient(90deg,transparent,#b49358)}
+#wall .orn:after{transform:rotate(180deg)}
+
+#wall .copy{font:21px/1.57 Georgia,'Times New Roman',serif;overflow-wrap:break-word;text-wrap:pretty}
+#wall .copy.big{font-size:25px}
+#wall .copy>p+p{margin-top:.77em}
+#wall .copy>p:first-child:first-letter{float:left;margin:5px 7px 0 0;font:3.04em/.86 Georgia;color:#205246}
+#wall .sheet{font:normal 17px/1.48 Georgia}
+#wall .orn{font-size:14px;margin:12px auto 16px}
+#wall .copy .art{position:static;transform:none;width:auto;margin:1.2em auto 1em}
+#wall .art button{display:block;width:100%;padding:0;border:0;border-radius:1px;cursor:zoom-in;position:relative;box-shadow:0 3px 11px #40270655}
+#wall .art img{position:static;display:block;width:100%;aspect-ratio:2.095;object-fit:cover}
+#wall .art.gate img{aspect-ratio:3}
+#wall .fullPlate{position:relative;width:fit-content;margin:auto}
+#wall .mailTo{position:absolute;top:65%;left:57%;transform:translate(-50%,-50%) rotate(-5deg);font:clamp(11px,2.65vw,21px)/1.35 'Segoe Script','Lucida Handwriting',cursive;text-align:center;color:#293745;white-space:nowrap;pointer-events:none}
+#wall .fullPlate .mailTo{font-size:min(3vw,5dvh,55px)}
+#wall .art.gate button{border:6px solid #fff9e9}
+#wall .art button span{position:absolute;bottom:8px;right:8px;padding:8px;display:flex;background:#0b2826d9;border-radius:50%;color:#fff4d7;border:1px solid #c49c5a}
+#wall .art button:hover span{background:#236759}
+#wall .transcript{font:italic .85em/1.5 Georgia;letter-spacing:.02em;color:#6b4b28;text-align:center;margin:-.45em 0 1.4em}
+#wall .letter,#wall .news,#wall .seats{margin:1.35em 0;padding:1.5em 1.7em;background:linear-gradient(110deg,#fffff5,#f8f0d9);color:#244353;box-shadow:0 3px 10px #60462636;outline:1px solid #b49b65;outline-offset:-9px;font-style:italic}
+#wall .document:not(.captions) p+p{margin-top:.48em}
+#wall .letter p:nth-last-child(2){margin:0}
+#wall .signature{position:relative;display:inline-block;padding-left:1.9em;color:#163f47;font:1.06em 'Segoe Script',cursive;white-space:nowrap}
+#wall .signature svg{position:absolute;left:-.05em;bottom:-.03em;width:2em;height:1.85em}
+#wall .signature .initial{position:absolute;opacity:0}
+#wall .letter p:last-child{border-top:1px solid #d8c8ab;margin-top:1em;padding-top:.65em}
+#wall .proof{display:flex;align-items:center;justify-content:center;gap:.75em;flex-wrap:wrap;padding:1.2em 0}
+#wall .proof .signature{background:#fff9e8;box-shadow:0 1px 5px #642f0c33;padding:.55em .9em .5em 2.5em;font-size:.9em}
+#wall .proof .signature svg{left:.6em;bottom:.46em}
+#wall .captions{display:flex;gap:1.25em;font:italic .9em/1.4 Georgia;text-align:center;margin:-.36em 0 1.3em;color:#694a2d}
+#wall .captions p{flex:1;margin:0}
+#wall .news{background:#eee4c9;color:#362d20;font:normal .95em/1.4 Georgia;outline:none;padding:1.2em 1.4em;transform:rotate(-.6deg)}
+#wall .news p:nth-child(2){font-weight:bold;font-size:1.08em}
+#wall .news p:first-child{font-size:.82em;text-align:center;letter-spacing:.07em;border-block:3px double #463e2e;padding:.4em 0}
+#wall .seats{padding:1.2em;max-width:415px;margin:1em auto;transform:rotate(1.5deg);background:#fbebc9}
+#wall .seats small{text-align:center;color:#634529;letter-spacing:1px;margin-bottom:15px}
+#wall .seats div{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+#wall .seats i{border:1.4px solid #644a30aa;border-radius:3px 3px 1px 1px;aspect-ratio:1.35;box-shadow:inset 0 -2px #876b4766}
+#wall .seats i:nth-child(7),#wall .seats i:nth-child(8){background:#80573d77;outline:1px solid #915636}
+#wall .endmark{text-align:center;color:#967340;margin:22px 0 3px;font-size:13px}
+#wall .journal footer{padding:15px 22px;border:1px solid #cab77c88;background:#0b332c}
+#wall #wallDetail{width:min(540px,94vw);max-height:88dvh;background:#fbefd5;color:#372619;border:5px double #987041;padding:30px;border-radius:7px;font-size:19px}
+#wall #wallDetail p{margin:15px 0}
+#wall #wallDetail h3{color:#104339;margin:0 0 16px;font-size:28px}
+#wall #wallDetail .entryList button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #95764760}
+#wall #wallDetail button.selected{background:#d5bf8980}
+#wall #wallDetail small{color:#76552d}
+#wall #wallDetail #closeDetail{margin-top:12px;background:#123d36;color:white}
+#wall #wallDetail.enlarged{width:fit-content;max-width:98vw;max-height:99dvh;text-align:center;padding:9px;border:1px solid #c2995c;background:#112b28}
+#wall .enlarged img{max-height:82dvh;max-width:95vw;display:block;cursor:zoom-out}
+#wall .enlarged h3{display:none}
+#wall.announcement[open]{display:grid;place-items:center}
+#wall .invitation{width:min(550px,94vw);max-height:96dvh;overflow:auto;text-align:center;padding:38px;background:radial-gradient(ellipse at 50% 20%,#235346,#092824 75%);border:1px solid #e6bc76;outline:1px solid #c4a36e;outline-offset:-8px;box-shadow:0 22px 58px #0009;border-radius:8px}
+#wall .invitation h2{font-size:39px;margin:15px auto}
+#wall .invitation p{margin:14px auto;color:#ffeac5;font:20px/1.45 Georgia;text-wrap:balance}
+#wall .invitation footer{justify-content:center;margin-top:24px;flex-wrap:wrap}
+#wall .wax{margin:24px auto 8px;width:76px;height:76px;background:linear-gradient(120deg,#ba5137,#6e211b);border:4px double #db9365;box-shadow:0 5px 12px #210e0b88;display:grid;place-items:center;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ #wall .invitation,#wall .journal{animation:wallArrival .53s ease-out both}
+ @keyframes wallArrival{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+@media(max-width:750px){
+ #wall .journal{width:98%;margin-top:8px}
+ #wall .sheet{padding:28px 7%}
+ #wall .heading h2{font-size:32px}
+ #wall .copy{font-size:18px}
+ #wall .copy.big{font-size:22px}
+ #wall .letter,#wall .news{padding:1.25em 1em}
+ #wall .journal footer{padding:12px}
+ #wall .journal button{font-size:15px;padding:9px}
+ #wall .tools{padding:6px 3px;gap:2px}
+ #wall .tools button{font-size:14px;padding:8px 6px}
+ #wall .tools .counter{display:none}
+ #wall .captions{font-size:.82em}
+ #wall .sheet:before{inset:7px}
+ #wall .sheet:after{inset:10px}
+ #wall .signature{font-size:min(1em,5.2vw)}
+ #wall .invitation{padding:22px}
+}
+@media(max-width:400px){#wall .tools svg{display:none}#wall .tools button{font-size:13px;padding:7px 5px}#wall .proof .signature{font-size:5vw}}
+#hub .spot.awaiting span{background:#1b2423e6;color:#e3d3ba;border-color:#b19d78}
+#hub .spot.awaiting{opacity:.9}
+#hub .spot.currentExhibit span{background:#ffe5a9;color:#332512}
+#hub .spot.currentExhibit span :is(svg,b){color:#623918}
+#hub .spot.currentExhibit span b{border-color:#77563855}
+#hub .spot.currentExhibit:is(:hover,:focus-visible) span{background:#fff2cb}
+#sheets.wallAlbum{grid-template-columns:repeat(4,1fr)}
+#sheets.wallAlbum button{height:276px}
+#panel.albumPage:has(.wallAlbum) .album{inset:125px 86px auto;padding-bottom:52px}
+#panel.albumPage:has(.wallAlbum) header{margin-bottom:30px}
+#wall .seats:after{content:"Edmund, if there’s time.";display:block;text-align:center;font:17px/1.32 "Segoe Script",cursive;color:#574739;margin-top:13px;transform:rotate(-2deg)}
+
+body:has(#wall[open]) #hub{visibility:hidden}
+#wall .copy .art button{inset:auto;transform:none}
+#wall .copy .art button img{height:auto}
+#wall .journal .sheet .copy{position:static}
+#wall .tools svg,#wall .wax svg{fill:none;stroke:currentColor;stroke-width:1.6}
+#wall .wax svg{width:38px;height:38px}
+#hub #quickPlay.route svg{fill:none;stroke:#523714}
+/* Butterfly Conservatory • the reader shares the Hall's independent type scale. */
+#wall .wallSection{border-top:1px solid #b59868aa;padding-top:12px;margin:14px 0 5px;color:#79522d}
+#wall .entryList .wallSection:first-child{margin-top:0;border:0;padding-top:0}
+#wall #wallDetail .entryList button{padding-block:6px}
+#wall .copy .bell,#wall .copy .window,#wall .copy .press,#wall .copy .case{margin-bottom:.9em}
+#wall .art:is(.bell,.window,.press,.case) img{aspect-ratio:1816/866}
+#wall .document.kitNote{margin:.9em auto 1.3em;padding:.9em 1.3em;max-width:26em;
+ background:repeating-linear-gradient(#fefcf0 0 calc(1.72em - 1px),#a3c8df99 calc(1.72em - 1px) 1.72em);
+ font:normal .87em/1.72 'Segoe Print','Comic Sans MS',cursive;box-shadow:1px 2px 7px #522a1340;color:#244878}
+#wall .copied,#wall .newLabel,#wall .loan{margin:1.24em auto;padding:1.35em 1.55em;background:#fff6dd;
+ box-shadow:0 4px 10px #63310b28;outline:1px solid #ad8a52;outline-offset:-7px;text-align:center;color:#493023}
+#wall .copied{background:#f1e1c0;font:italic .92em/1.6 'Segoe Print',Georgia,serif;transform:rotate(.6deg)}
+#wall .copied p:first-child{font:600 .93em/1.55 Georgia;letter-spacing:.08em}
+#wall .newLabel{background:#fffcef;max-width:23em;outline:3px double #97835d;color:#21483f;
+ font:italic 1.2em/1.4 Georgia;padding:1.2em 1.05em}
+#wall .loan{background:#efdfbb;text-align:left;font:normal .92em/1.44 'Courier New',monospace}
+#wall .loan p{border-bottom:1px solid #72583c66;padding:.15em 0}
+#wall .loan p:first-child{font-weight:bold;letter-spacing:.06em;color:#80432d}
+#wall .loan p:last-child{font:1.05em/1.44 'Segoe Script',Georgia,serif;color:#26434e}
+#wall .art.station button{border:8px solid #e9d9b9}
+#wall .stationCrop{position:relative;width:100%;aspect-ratio:1071/766;background:#493934 url(station.png) right top/143.4174% auto no-repeat;filter:sepia(.3) contrast(.93)}
+#wall .stationCrop::after{content:'';position:absolute;inset:0;background:radial-gradient(#30261d55 .6px,transparent 1px) 0 0/3px 3px;mix-blend-mode:multiply;pointer-events:none}
+#wall #wallDetail .stationCrop{width:min(92vw,109dvh,1071px);cursor:zoom-out}
+#wall .art.station{transform:rotate(-.6deg);margin-block:1.3em}
+#wall #wallDetail[open]:has(.entryList){display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);gap:12px;align-items:center;padding:20px;overflow:hidden}
+#wall #wallDetail:has(.entryList) #closeDetail{grid-column:2;grid-row:1;margin:0}
+#wall #wallDetail:has(.entryList) h3{margin:0}
+#wall #wallDetail .entryList{grid-column:1/-1;grid-row:2;overflow-y:auto;max-height:calc(88dvh - 124px);overscroll-behavior:contain}
+#wall .art button span svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+#panel.albumPage:has(.gardenAlbum) header{margin-bottom:20px}
+#sheets.gardenAlbum{grid-template-columns:repeat(6,1fr);gap:12px}
+#sheets.gardenAlbum button{height:188px;font-size:20px}
+#sheets.gardenAlbum canvas{width:111px;height:111px}
+#sheets.gardenAlbum strong{font-size:27px}
+#hub #dock #toConservatory{padding-inline:20px}
+#panel.gardenDrawer .pull #gardenNext{background:var(--foil);color:#322311;box-shadow:var(--bevel)}
+#panel.gardenDrawer .pull:has(#gardenNext) button{font-size:24px;padding-inline:21px}
+@media(max-width:530px){
+ #wall .document.kitNote{font-size:.91em}
+ #wall .document.loan,#wall .document.copied{padding:1em;font-size:.86em}
+ #wall .art.station button{border-width:4px}
+}
+
+/* Natural History. Keep the original camera frame on every size of screen. */
+#wall .art:is(.fullStation,.delivery) img{aspect-ratio:3/2}
+#wall .art:is(.fullStation,.delivery) button{border:7px solid #fff9ed;box-shadow:0 4px 10px #3219075c}
+#wall .copy .printCaption{font:italic .9em/1.4 Georgia;text-align:center;color:#593f27;margin:.75em auto 0;text-wrap:balance}
+#wall .destinationTag{margin:0 auto 1.25em;letter-spacing:.12em;text-align:center;font:600 .86em/1.55 'Segoe Print',Georgia;color:#3c3e3b}
+#wall .dispatch{margin:1.4em auto;padding:1.15em 1.6em;background:#f9e9c7;box-shadow:0 3px 9px #67452144;outline:1px solid #b39462;outline-offset:-8px;font:normal .93em/1.42 'Courier New',monospace}
+#wall .dispatch p:first-child{font-weight:bold;color:#8c3621;letter-spacing:.07em;border-bottom:3px double #a8664e;padding-bottom:.38em}
+#wall .copy .art.phone{margin-bottom:0}
+#wall .study .fullPlate{position:relative;overflow:hidden;touch-action:none;cursor:zoom-in}
+#wall .study .fullPlate img,#wall .study .fullPlate .stationCrop{pointer-events:none;user-select:none}
+#wall .study .fullPlate.examining{cursor:crosshair}
+#wall .study .fullPlate:focus-visible{outline:2px solid #d9ae69;outline-offset:1px}
+#wall .study .fullPlate.showCrop:after{content:'';position:absolute;inset:0 0 auto auto;width:69.72656%;height:74.80469%;box-sizing:border-box;border:3px solid #ffdf87;box-shadow:0 0 0 100vmax #0b262de0;pointer-events:none}
+#wall #wallDetail.study .fullPlate>img{display:block;max-height:76dvh;max-width:92vw}
+#wall #wallDetail.study .stationCrop{width:min(92vw,105dvh,1071px)}
+#wall .study .handLens{position:absolute;width:min(34vw,31dvh,290px);aspect-ratio:1;overflow:hidden;border-radius:50%;z-index:3;pointer-events:none;box-shadow:0 0 0 2px #563a1a,0 0 0 5px #d5b272,0 0 0 7px #664115,3px 7px 14px #130e087d}
+#wall .study .handLens:after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(134deg,#fff8e57d,transparent 32%);box-shadow:inset 0 0 12px #33240fb8}
+#wall #wallDetail.study .handLens>*{position:absolute;max-width:none;max-height:none}
+#wall .lensTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+#wall .lensTools button,#wall #wallDetail .lensTools #closeDetail{font-size:16px;padding:8px 14px;color:#fff1d6;margin:0}
+#wall .lensTools button[aria-pressed=true]{background:#e7cb93;color:#122f28}
+#wall #wallDetail .lensTools #closeDetail{background:#f3d8a3;color:#123531}
+#panel.storyRestored .pull{width:100%;height:70px;justify-content:center;gap:20px}
+#panel.storyRestored .pull button{width:auto;margin:0;font-size:25px;padding:14px 25px}
+#panel.storyRestored #galleryNext{background:var(--foil);color:#322311;box-shadow:var(--bevel)}
+#hub #dock :is(#toNatural,#toMarine){padding-inline:18px}
+@media(max-width:520px){#wall .lensTools{gap:5px}#wall .lensTools button,#wall #wallDetail .lensTools #closeDetail{font-size:14px;padding:7px}}
+
+/* Maritime Hall documents */
+#wall .art:is(.chart,.reef,.shipbell,.whale) img{aspect-ratio:2}
+#wall .copy .art.pass{max-width:21em;margin:1.3em auto;padding:.55em;background:#e2d5b9;box-shadow:0 3px 10px #47291244}
+#wall .passPrint{display:block;width:100%;height:auto;stroke:none;stroke-width:1;fill:#362f24}
+#wall .enlarged .passPrint{width:min(91vw,120dvh,930px);cursor:zoom-out}
+#wall .call{background:#f5eddb;color:#283938}
+#wall .call p:last-child{font-weight:bold}
+#wall .carbon,#wall .pilot,#wall .manifest,#wall .freight,#wall .clipping{margin:1.3em auto;padding:1.15em 1.4em;box-shadow:1px 4px 9px #57301933}
+#wall .carbon{font:.93em/1.55 'Courier New',monospace;letter-spacing:-.022em;color:#343260;background:linear-gradient(176deg,#eef0eb,#e3e7ed 48%,#caced8 49%,#eef0f4 52%,#dce1e6)}
+#wall .pilot{background:linear-gradient(120deg,#faf0d2,#fffaed,#f4e6c5);font-style:italic;color:#204451;border-left:4px double #ac9165}
+#wall .manifest,#wall .freight{background:#f7eed6;color:#293847;font:normal .93em/1.55 'Courier New',monospace;border-top:4px double #977446;border-bottom:4px double #977446}
+#wall .manifest{text-align:center;font-weight:bold;background:repeating-linear-gradient(to bottom,#e4e4cc,#f4f4e5 .84em,#69745e66 .9em,#e4e4cc .92em,#ecedda 1.46em);margin-bottom:0}
+#wall .manifest p{background:#f1e4af;padding:.09em .32em;display:inline}
+#wall .clipping{font:bold 1.03em/1.32 Georgia;text-align:center;background:#e8dcc3;color:#373022;outline:1px solid #61533a;outline-offset:-8px}
+#wall .clipping p{position:relative;text-wrap:balance}
+#wall .clipping p:after{content:"";position:absolute;inset:-.5em -.95em;border:2px solid #953925b8;transform:rotate(-1.5deg);border-radius:49% 43% 52% 45%}
+#wall .signed{text-align:right;margin-top:.7em;padding:.35em 0;border-bottom:1px dotted #77776d}
+@media(max-width:520px){
+ #wall .document:is(.freight,.carbon,.call,.manifest){font-size:.88em;padding:1em}
+ #wall .clipping{font-size:.96em}
+ #wall .clipping p:after{border-radius:24%;transform:rotate(-1deg)}
+}
+
+/* The Archives. Keep inscriptions readable when the journal type grows. */
+#wall .copy .art:is(.drawer,.indexcard,.handback,.october,.telescope,.chair) img{aspect-ratio:2}
+#wall .copy .art:is(.schoolroad,.bluedoor,.kitchen){max-width:540px;background:#25201e;padding:8px;box-shadow:inset 0 0 0 2px #785631,0 4px 11px #361b0966}
+#wall .copy .art:is(.schoolroad,.bluedoor,.kitchen) img{aspect-ratio:1.5}
+#wall .printerProof,#wall .creditCard,#wall .program1937,#wall .notebook{
+  margin:1.4em auto;padding:1.5em 1.65em;box-shadow:1px 4px 10px #57301936;
+  background:linear-gradient(107deg,#f6e6c2,#fff5de 47%,#ecdbb7 49%,#faefd2 51%,#f6e5c2);
+  outline:3px double #a37846;outline-offset:-10px}
+#wall .printerType,#wall .program1937,#wall .creditCard{text-align:center;line-height:1.45;text-wrap:balance}
+#wall .printerType{font-size:.94em;padding-bottom:1em;margin-bottom:1em;border-bottom:1px solid #b08b5a}
+#wall :is(.printerType,.program1937) small{display:block;letter-spacing:.08em;text-transform:uppercase;font:600 .7em/1.5 Georgia;color:#87512d}
+#wall :is(.printerType,.program1937) strong{display:block;letter-spacing:.01em;font-size:1.35em;line-height:1.2;margin:.4em 0}
+#wall .printerType del{position:relative;text-decoration:none;white-space:nowrap}
+#wall .printerType del:after{content:'';position:absolute;inset:45% -5% auto;border-top:3px solid #2c5094;transform:rotate(-6deg);box-shadow:0 2px 1px #24458960}
+#wall .printerProof p{font:italic 1em/1.55 Georgia;color:#274689}
+#wall .printerProof .signature{color:inherit}
+#wall .program1937{width:min(100%,22em);font-size:.9em;background:#204343;color:#ffefc2;outline-color:#c6a165}
+#wall .program1937 small{color:#edd49c}
+#wall .program1937 em{display:block;margin-top:.8em}
+#wall .stubText{margin:1em auto;padding:1em 1.3em;font:normal .93em/1.5 'Courier New',monospace;background:#e9cb93;color:#41271b;border-block:3px double #8e663c}
+#wall .art.matchedPass .passPrint{aspect-ratio:710/264}
+#wall .enlarged .passPrint:has(.officeHalf){width:min(90vw,198dvh,1180px)}
+#wall .notebook{outline:none;padding:1.55em 1.45em 1.35em 2em;background:linear-gradient(to right,transparent 1.2em,#be7d6699 1.2em 1.25em,transparent 1.25em),repeating-linear-gradient(#fff6df 0 1.59em,#c1c8b8 1.59em 1.65em);color:#273f4d;font:italic 1em/1.65 Georgia}
+#wall .sketchPage .snail{display:block;margin:0 auto .5em;width:min(10em,85%);transform:rotate(-4deg)}
+#wall .sill{position:relative;width:100%;display:block}
+#wall .enlarged .sill{width:fit-content;cursor:zoom-out}
+#wall .sill .snail{position:absolute;overflow:visible;left:54.3%;top:53%;width:25%;height:auto;transform:rotate(1deg);color:#483325;opacity:.92;pointer-events:none}
+#wall .creditCard{background:#fcf5db;color:#1a4038;outline-color:#386352}
+#wall .creditCard p:first-child{font-weight:bold;font-size:1.08em;letter-spacing:.055em;border-bottom:1px solid #bfa473;padding-bottom:.7em;margin-bottom:.65em}
+#wall .creditCard p:nth-child(2){font-style:italic;font-size:1.15em}
+#wall .creditCard p:last-child{font-size:.81em;margin-top:1.15em;color:#7d4827}
+#wall .chair+p{text-align:center;text-wrap:balance;font-size:1.1em;font-style:italic}
+#wall .endmark .fin{display:inline-block;color:#755126;font:small-caps 20px Georgia;letter-spacing:.15em;padding:.65em 1.5em .2em;border-top:1px solid #b99863}
+@keyframes joinTicket{0%,20%{transform:translate(46px,1px)}100%{transform:none}}
+@keyframes pencilEye{0%,48%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #wall .matchedPass.inView .officeHalf,#wall .enlarged .officeHalf{animation:joinTicket 1.7s cubic-bezier(.3,0,.2,1) both}
+ #wall .october.inView .pencilEyes>g{animation:pencilEye 1.2s both}
+ #wall .october.inView .pencilEyes>g+g{animation-delay:.45s}
+}
+@media(max-width:520px){
+ #wall .printerProof,#wall .creditCard,#wall .program1937{padding:1.25em 1em}
+ #wall .stubText{padding:.9em;font-size:.86em}
+ #wall .creditCard p:first-child{font-size:.95em;letter-spacing:.02em}
+ #wall .creditCard p:nth-child(2){font-size:1.03em}
+ #wall .notebook{padding-right:1em}
+}
+
+/* Entry 18 • Ruth's index card */
+#wall .ruthPhoto{position:relative;isolation:isolate;perspective:1100px;container-type:inline-size}
+#wall .ruthPhoto>img{display:block}
+#wall .ruthPhoto:before{
+ content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+ clip-path:polygon(40.8% 39.3%,75.5% 41.5%,75% 60.7%,40.2% 57.4%);
+ background:linear-gradient(106deg,#edc998,#ffebc9 53%,#e8be91)
+}
+#wall .ruthPhoto.backUp:before{opacity:1}
+#wall .ruthPhoto:after{content:"";position:absolute;inset:0;z-index:1;background:#180f05;opacity:0}
+#wall .ruthPhoto.backUp:after{opacity:.53}
+#wall .ruthLeaf{
+ position:absolute;z-index:2;width:65%;height:72%;left:17.5%;top:14%;
+ transform-origin:center;transform-style:preserve-3d;opacity:0;
+ transform:translate(12%,4%) rotateZ(2deg) scale(.54) rotateY(0deg);
+ pointer-events:none;text-shadow:none;line-height:1
+}
+#wall .backUp .ruthLeaf{opacity:1;transform:translate(0,0) rotateZ(-3deg) scale(1) rotateY(-180deg)}
+#wall .ruthLeaf>div{
+ position:absolute;inset:0;backface-visibility:hidden;border-radius:1.65cqw;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:#232042;font:5.25cqw/1.35 "Segoe Script","Lucida Handwriting",cursive;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.71' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23785637' filter='url(%23n)' opacity='.24' d='M0 0h160v160H0z'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 38% 42%,#fff1d6 4%,#f7dcb3 66%,#deb27a);
+ box-shadow:inset 0 0 0 .18cqw #88553350,inset .16cqw .25cqw .45cqw #fff4cb,inset 0 0 2.4cqw #9a57283b,0 1cqw 2.3cqw #16090080;
+ border-bottom:.3cqw solid #966640
+}
+#wall .ruthLeaf .ruthBack{transform:rotateY(180deg)}
+#wall .ruthBack div:first-child{transform:translate(-3%,-3%) rotate(.8deg)}
+#wall .ruthBack div+div{transform:translate(12%,7%) rotate(-.7deg)}
+#wall .indexcard figcaption{text-align:center;margin:10px auto 0}
+#wall .indexcard .turnIndex,#wall #wallDetail .turnIndex{
+ display:inline-flex;align-items:center;justify-content:center;min-width:145px;
+ width:auto;background:#103d37;color:#ffe8b5;border:1px solid #bf9d61;border-radius:5px;
+ padding:8px 14px;font:17px Georgia;box-shadow:none;cursor:pointer
+}
+#wall .indexcard .turnIndex:hover,#wall #wallDetail .turnIndex:hover{background:#22554b}
+#wall #wallDetail .turnIndex{margin:12px 10px 0 0}
+#wall .fullPlate:has(.ruthPhoto){width:min(91vw,147dvh,1250px);cursor:zoom-out}
+#wall .fullPlate .ruthPhoto>img{width:100%;height:auto;max-height:none}
+#wall .copy .cardWords{font-style:italic;text-align:center;color:#543d22;margin:1em 0}
+#wall .copy .indexcard{margin-bottom:.6em}
+html:not(.lowMotion) #wall .ruthPhoto:before{transition:opacity .08s linear 1.32s}
+html:not(.lowMotion) #wall .ruthPhoto.backUp:before{transition-delay:0s}
+html:not(.lowMotion) #wall .ruthPhoto:after{transition:opacity .65s ease}
+html:not(.lowMotion) #wall .ruthLeaf{
+ transition:transform 1.45s cubic-bezier(.35,0,.22,1),opacity .17s ease 1.18s
+}
+html:not(.lowMotion) #wall .backUp .ruthLeaf{transition-delay:0s,0s}
+/* Opening the magnifier preserves the visible face without replaying the turn. */
+#wall #wallDetail .ruthPhoto:not(.turning) .ruthLeaf,
+#wall #wallDetail .ruthPhoto:not(.turning):before,
+#wall #wallDetail .ruthPhoto:not(.turning):after{transition:none}
+

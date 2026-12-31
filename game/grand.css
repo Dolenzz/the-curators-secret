@@ -1,0 +1,68 @@
+/* Grand Hall · permanent inlays, workbench, journal and reveal */
+#hall{overflow:hidden}
+#scene{transform-origin:0 0}
+.mount{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(1px 4px 4px #170900ba)}
+.enamel{display:block;width:100%;height:auto}
+.hasMail{border-radius:50%;padding:2px 8px;color:#341813;background:#eebc70;font:700 19px 'Segoe UI'}
+#hub #deskWork{width:25%!important}
+#panel.hallFocus,#panel.findPage{display:grid;place-items:center;background:linear-gradient(#0c191acc,#160e09a6),center/cover var(--hall-img,url(../Concepts/01/art/desk.png))}
+.workbench{width:1510px;padding:40px 65px 35px;background:radial-gradient(ellipse at top,#1c514d,#0c312e 60%,#071d21);border:2px solid #ecbd73;border-radius:16px;box-shadow:0 18px 58px #000a,inset 0 0 0 7px #0d2929,inset 0 0 0 9px #b38954}
+.workbench header,.workbench footer{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.workbench button,.findBook button{margin:0;width:auto;min-width:210px}
+.workbench footer{justify-content:center;min-height:85px;margin-top:23px}
+.workbench footer button{padding:15px 34px}
+.workbench h2{margin:10px 0;font-size:56px}
+.workbench #purpose{font:29px Georgia;color:#f3dab2;margin:10px auto 32px}
+.inlays{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:repeating-linear-gradient(3deg,#44190111 4px,#a15b270e 7px,transparent 11px),linear-gradient(110deg,#3d160a,#ad6232,#39170c,#85411e);padding:25px;box-shadow:0 0 0 3px #32190d,0 0 0 5px #be8742,inset 0 0 18px #180905,0 12px 15px #04061166}
+.inlay{position:relative;background:radial-gradient(ellipse at 50% 6%,#7e775b,#372825 55%,#140f10);box-shadow:inset 0 0 38px #080605,0 3px 5px #190904;border:1px solid #c69559;padding:22px}
+.inlay.fitted{background:radial-gradient(ellipse at 50% 3%,#c89f60,#244946 46%,#071921 90%)}
+.inlay .enamel{width:347px;margin:0 auto;filter:drop-shadow(0 12px 11px #09060bd9)}
+#panel .inlay:hover,#panel .inlay:focus-visible{filter:brightness(1.14);outline:3px solid #f8d48e;outline-offset:3px}
+.inlay canvas{position:absolute;top:27px;right:27px;width:74px;image-rendering:pixelated;filter:drop-shadow(0 3px 4px #0009)}
+.inlay strong{position:relative;display:block;background:linear-gradient(115deg,#b07131,#f2ce86,#ffe9a9,#b47731);border:5px double #75421a;box-shadow:0 5px 12px #0008;color:#291110;width:475px;margin:24px auto 14px;padding:10px;font:34px Georgia}
+.inlay strong:before,.inlay strong:after{content:"•";position:absolute;left:16px;color:#8f5625}
+.inlay strong:after{left:auto;right:16px}
+.inlay span{font:24px 'Segoe UI';color:#ffebba}
+.workbench .discover{background:linear-gradient(#914729,#59251c);box-shadow:0 0 30px #ffb35942,inset 0 0 0 4px #512319,inset 0 0 0 5px #efc983}
+#panel .workbench .plain{min-width:0;padding:15px}
+.hallMovie{position:absolute;inset:0;display:flex;align-items:end;justify-content:center;padding:45px;background:radial-gradient(ellipse,transparent 53%,#12080594),linear-gradient(transparent 72%,#130a06dc);text-shadow:0 3px 18px #000,0 2px 3px #000}
+.cinemaButtons{position:absolute;right:36px;top:23px;display:flex;gap:13px}
+.cinemaButtons button{font:24px Georgia;margin:0;padding:14px 29px;width:auto}
+.cinemaText span{display:block;font:51px Georgia;margin-top:6px}
+.hallGlint{position:absolute;transform:translate(-50%,-50%);width:310px;height:310px;background:radial-gradient(#fff9d6 0%,#ffda7580 12%,#f7b74536 32%,transparent 70%);mix-blend-mode:screen}
+.hallGlint:after,.hallGlint:before{content:"";position:absolute;inset:15% 49%;background:linear-gradient(transparent,white,transparent)}
+.hallGlint:after{transform:rotate(90deg)}
+.findBook{width:1570px;display:grid;grid-template-columns:1fr 1fr;color:#382419;text-align:left;border:14px solid #4b2518;box-shadow:0 13px 45px #120a04d6,0 0 0 3px #ba8f51;background:linear-gradient(90deg,#edd6ac,#fff1d1 46%,#d0ac75 49.9%,#e3bb86 50%,#fff4d9 54%,#f1deba);border-radius:14px}
+.findBook article{padding:47px 64px;display:flex;flex-direction:column;justify-content:center;min-height:845px;font:29px/1.36 Georgia}
+.findBook article:first-child{text-align:center}
+.findBook h2{color:#11463c;margin:19px 0;font-size:49px}
+.findBook p{margin:10px 0}
+.findBook small{color:#87542a;font-size:19px;letter-spacing:2px}
+.findBook footer{display:flex;gap:14px;align-items:center;margin-top:23px}
+#panel .findBook button{color:#fff0c4;min-width:0;font-size:26px;padding:14px 22px}
+#panel .findBook .plain{color:#60391c;padding:14px 7px}
+.findBook em,.findBook .thought{font-style:italic;color:#185347}
+.keepsake{margin:27px 0;transform:rotate(-2deg)}
+.sheet,.ticket{box-shadow:0 9px 25px #4124124a;background:linear-gradient(170deg,#f9e9c4,#fff9e5,#f5e3b8);padding:34px 38px;text-align:left;border:1px solid #ba9862;font:italic 28px/1.31 Georgia}
+.sheet small{color:#236b55}.sheet b{position:absolute;right:29px;bottom:5px}
+.ticket{border:8px double #966033;text-align:center;font-style:normal;padding:41px 26px;background:#e9d3a2}
+.ticket .enamel{width:225px;margin:34px auto}.ticket hr{width:95%;border-top:2px dashed #8c6543;background:none}
+.chart{background:#123b41;color:#f9e6b8}.chart :is(small,em,h2){color:#ffd387}
+.keepsake figure{padding:12px;margin:0 0 12px;background:#fffcdf;box-shadow:0 6px 16px #45291550;font:italic 25px Georgia}
+.keepsake figure+figure{transform:rotate(4deg)}
+#feature .recall article{font-size:27px;line-height:1.3;padding:36px 57px;top:46px}
+#feature .recall p{margin:18px 0}
+@media(prefers-reduced-motion:no-preference){
+.inlay.recent .enamel{animation:hallFit 1s ease-out}
+.findBook,.workbench{animation:hallIn .42s ease-out}
+@keyframes hallIn{from{opacity:.3;transform:translateY(16px)}}
+@keyframes hallFit{from{transform:scale(1.12);filter:drop-shadow(0 0 18px #ffdc75)}}
+}
+#feature .recall article{width:935px;top:50%;transform:translateY(-50%);padding:32px 55px;font-size:26px;line-height:1.27}
+#feature .recall h2{margin:14px 0}
+#feature .recall blockquote{margin:18px 32px}
+#feature .recall button{margin:12px auto 0}
+.hallPicture{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:38px;background:radial-gradient(ellipse,#15483eee,#061d1cf7);color:#ffe9b7;z-index:1}
+.hallPicture canvas{width:468px;image-rendering:pixelated;background:#fae7bd;padding:20px;border:6px double #956332;box-shadow:0 25px 50px #0006}
+.hallPicture strong{font:58px Georgia}
+.hallMovie .cinemaButtons{z-index:2}

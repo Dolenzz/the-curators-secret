@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="Concepts/01/art/map.png">
+<title>The Curator’s Secret</title>
+<link rel="stylesheet" href="game/style.css">
+<link rel="stylesheet" href="game/journal.css">
+<link rel="stylesheet" href="game/glass.css"><link rel="stylesheet" href="game/album.css"><style>
+#home .links{width:620px}#home #visit{justify-content:center}#home #progress{font-size:19px;letter-spacing:1px}
+.until{font:23px/1.3 Georgia;color:#efcc89;margin-top:13px}
+#play aside{padding-top:30px}#play hr{margin:18px auto}
+.garden #switch{left:340px;font-size:26px}
+.quiet #switch,.showing>button,.showing #pins,.showing .gtray,.showing #tray{display:none}
+.flight{position:absolute;inset:0;pointer-events:none}
+.flight svg{position:absolute;width:78px;filter:drop-shadow(1px 6px 4px #4222);transform:rotate(-18deg)}
+.flight svg:nth-child(2){width:55px}
+@media(prefers-reduced-motion:no-preference){.flight svg{animation:flutter 3s ease-in-out infinite alternate}
+@keyframes flutter{0%,100%{transform:translateY(0) rotate(15deg)}25%,75%{transform:translateY(-35px) rotate(-12deg) scaleX(.45)}50%{transform:translateY(-52px) rotate(-20deg)}}}
+.ribbon{display:flex;align-items:center;gap:54px;padding:16px 38px;background:#072c29f5;border:5px double #e3bf6c;position:absolute;bottom:38px;left:50%;transform:translateX(-50%);border-radius:14px;white-space:nowrap;font-size:38px}
+.ribbon small{margin-bottom:8px}.showing .ribbon button{position:static;width:auto;font-size:25px;margin:0}
+</style><link rel="stylesheet" href="game/museum.css"><link rel="stylesheet" href="game/natural.css"><link rel="stylesheet" href="game/grand.css"><link rel="stylesheet" href="game/fieldbook.css"><link rel="stylesheet" href="game/garden.css"><link rel="stylesheet" href="game/storeroom.css"><link rel="stylesheet" href="game/interface.css"><link rel="stylesheet" href="game/borrowed/journal.css"><link rel="stylesheet" href="game/polish.css"><link rel="stylesheet" href="game/audio/mixer.css"><link rel="stylesheet" href="game/audio/choices.css"><link rel="stylesheet" href="game/puzzle-desk.css"><body>
+<main id="stage">
+<button id="titleAudio" aria-label="Title music">♫　Play music</button>
+<section id="home">
+<div class="title"><em>The</em><h1>CURATOR’S<br><span>SECRET</span></h1></div>
+<div id="seal"></div>
+<div id="modeMenu" class="choices">
+<button id="continue" hidden></button>
+<button id="storeTitle" hidden></button>
+<button id="watchShow" hidden></button>
+<button id="freeGame"></button>
+<button id="newGame"></button>
+</div>
+<p id="modeNote">Both modes include 104 museum puzzles and 100 bonus puzzles.</p>
+<button id="learn"></button>
+<footer id="homeFoot"><button id="saved"></button><button id="settings"></button><button id="exit"></button></footer>
+<p id="storage" role="status"></p>
+</section>
+<section id="feature" hidden></section><section id="hall" hidden>
+<div class="scene" id="scene" aria-hidden="true">
+<div id="roof"></div><div id="desk"></div><div id="cases"></div><div id="orrery"></div><div id="finished"></div>
+</div>
+<div id="pins" hidden></div></section>
+<section id="journal" hidden>
+  <div class="binding">
+    <article id="leftPage">
+      <button id="docCount" title="Read Beatrice’s letter" aria-label="Read Beatrice’s letter"></button>
+      <h2>Evidence</h2>
+      <div id="files"></div>
+      <div id="paperSlip"><h3 id="docTitle"></h3><div id="documentBody"></div></div>
+      <button id="searchHall">‹　Search the hall</button>
+    </article>
+    <article id="rightPage">
+      <small>CASE 01　 ◆　 14 OCTOBER 1937</small>
+      <h2>The After-Hours Visit</h2>
+      <div id="caseBody"></div>
+      <div id="journalFooter">
+        <label>Assistance <select id="assistance"><option>Story</option><option selected>Detective</option><option>Master Detective</option></select></label>
+        <button id="closeBook">Casebook　›</button>
+      </div>
+    </article>
+  </div>
+  <div id="savemsg" role="status"></div>
+</section>
+<section id="play" hidden>
+<div id="paper"><canvas id="board" role="application" aria-describedby="cellReadout" width="2000" height="2000" tabindex="0" aria-label="Puzzle grid. Use arrow keys, Space to fill or X to mark."></canvas></div>
+<div class="cellReader" id="cellReadout" role="status" aria-atomic="true"></div>
+<aside id="puzzleDesk" aria-labelledby="wing">
+  <header>
+    <div class="deskTop">
+      <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M2 8 12 2l10 6H2ZM3 19h18M1 22h22M5 11v5M10 11v5M14 11v5M19 11v5"/></svg><small id="number"></small>
+      <button id="boardHelp"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15M5 9l4 1m6 0 4-1"/></svg>How to play</button>
+    </div>
+    <h2 id="wing"></h2>
+    <div id="size"></div>
+  </header>
+  <div class="divider"><svg viewBox="0 0 42 12" aria-hidden="true"><path fill="currentColor" d="m21 1 5 5-5 5-5-5zM0 6l12-2 2 2-2 2zm42 0L30 4l-2 2 2 2z"/></svg></div>
+  <div class="guidance">
+    <div class="mouseGuide">
+      <div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><rect x="4.5" y="1.5" width="15" height="21" rx="7.5"/><path d="M12 2v8M5 10h14"/><path fill="currentColor" stroke="none"  d="M5 10V8q1-6 7-6v8Z"/></svg>Left click</div><div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>Fill</div>
+      <div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><rect x="4.5" y="1.5" width="15" height="21" rx="7.5"/><path d="M12 2v8M5 10h14"/><path fill="currentColor" stroke="none" transform="translate(24 0) scale(-1 1)" d="M5 10V8q1-6 7-6v8Z"/></svg>Right click</div><div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M5 5l14 14M19 5 5 19"/></svg>Mark</div>
+    </div>
+    <div id="proof" hidden></div>
+    <p id="message" aria-live="polite"></p>
+  </div>
+  <div class="deskActions">
+    <button id="undo"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M9 5 3 11l6 6M4 11h10c5 0 7 3 7 8"/></svg>Undo</button>
+    <button id="redo"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m15 5 6 6-6 6m5-6H10c-5 0-7 3-7 8"/></svg>Redo</button>
+    <button id="restart"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M4 4v6h6M4.4 10a8.2 8.2 0 1 1 .4 6"/></svg>Restart</button>
+  </div>
+  <button id="hint"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M9 17h6M10 21h4M9 14c0-3-3.6-3.8-3.6-7a6.6 6.6 0 0 1 13.2 0c0 3.2-3.6 4-3.6 7Z"/></svg><span id="hintLabel">Ask for a hint</span></button>
+  <div id="zoomTools" role="group" aria-label="Grid size">
+    <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 3h18v18H3ZM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid size
+    <button id="zoomOut" aria-label="Zoom out"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M4 12h16"/></svg></button>
+    <button id="zoomFit" title="Return to standard view" aria-label="Fit grid">Fit</button>
+    <button id="zoomIn" aria-label="Zoom in"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M4 12h16M12 4v16"/></svg></button>
+  </div>
+  <div id="quickSound" role="group" aria-label="Puzzle audio">
+    <div class="trackRow">
+      <svg class="record" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#051413" stroke="#b79655"/><g fill="none" stroke="#41625a"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="15"/></g><path fill="#dce4c5" opacity=".22" d="M32 32 8 15 20 5zM32 32l24 17-12 10z"/><circle cx="32" cy="32" r="12" fill="#e5bb70"/><path stroke="#805422" d="M25 29h14m-12 7h10"/><circle cx="32" cy="32" r="2" fill="#153431"/></svg>
+      <div class="trackInfo"><small id="trackStatus"></small><div id="trackName"></div></div>
+      <button id="openPlayer" aria-label="Puzzle music and playlist" title="Puzzle music and playlist"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M2 5h12M2 10h9M2 15h6M15 18V9l6-1M15 18a3 2.4 0 1 0-6 0 3 2.4 0 1 0 6 0"/></svg></button>
+      <button id="skipTrack" aria-label="Next track"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M6 5v14l10-7Z M19 5v14"/></svg></button>
+    </div>
+    <button id="boardMusic" aria-label="Puzzle music"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M9 17V6l11-3v11M9 9l11-3M9 17a3.5 2.7 0 1 0-7 0 3.5 2.7 0 1 0 7 0m11-3a3.5 2.7 0 1 0-7 0 3.5 2.7 0 1 0 7 0"/></svg>Music<span></span></button>
+    <button id="boardSounds" aria-label="Puzzle sounds"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>Puzzle sounds<span></span></button>
+  </div>
+  <div class="divider"><svg viewBox="0 0 42 12" aria-hidden="true"><path fill="currentColor" d="m21 1 5 5-5 5-5-5zM0 6l12-2 2 2-2 2zm42 0L30 4l-2 2 2 2z"/></svg></div>
+  <button id="back"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span id="returnLabel">Save &amp; return</span></button>
+</aside>
+</section>
+<section id="reveal" hidden>
+<div class="frame"><canvas id="portrait"></canvas></div>
+<aside><small>EXHIBIT RESTORED</small><hr><h2 id="name"></h2>
+<em id="gallery"></em><hr>
+<div class="until" id="afterCount"></div><button id="souvenir" hidden>View keepsake</button><button id="nextBoard">Next puzzle</button><button id="restore">Visit Grand Hall</button><button id="collect">Back to drawer</button><button id="again" class="plain">Play again</button></aside>
+</section>
+<div id="hub" hidden></div>
+<div id="panel" hidden></div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<small>WHITMORE MUSEUM　 /　 FIELD GUIDE</small>
+<h2 id="guideTitle">How to play</h2>
+<p>Reveal a picture by filling squares. Read each row from left to right and each column from top to bottom.</p>
+<p>Each number tells you how many squares to fill together. Leave at least one empty square between groups. A zero means the entire line is empty.</p>
+<div class="example"><b>2　2</b><div id="practice"></div></div>
+<div id="practiceText" aria-live="polite"></div>
+<p><strong>Left click</strong> to fill. <strong>Right click</strong> to mark a square empty with an ×. Repeat to clear. Drag along a row or column to skip marked squares. One Undo reverses the whole stroke.</p>
+<p>Use the arrow keys to move, Space to fill and X to mark. Press G to return to the grid after a hint. You only need to fill the picture to finish.</p>
+<p id="gridTip"><strong>Grid size</strong> · Use + to enlarge the grid and 0 to reset. Scroll vertically or hold Shift while scrolling to move sideways.</p>
+<details id="lesson"><summary>Try another row · Finding an overlap</summary>
+<p>A group of <strong>3</strong> can slide across five squares. Compare the two ends. Which square stays filled no matter where the group starts?</p>
+<div class="example"><b>3</b><div><div class="fits" aria-label="Earliest fit, squares 1 through 3"></div><div class="fits" aria-label="Latest fit, squares 3 through 5"></div><div id="overlap"></div></div></div>
+<div id="answerRow" aria-live="polite"></div></details>
+<form method="dialog"><button id="closeGuide" autofocus>Got it</button></form>
+</dialog>
+<dialog id="restartPrompt" aria-labelledby="restartTitle"><form method="dialog">
+<h2 id="restartTitle">Restart this puzzle?</h2>
+<p>Clear all fills and X marks on this board. You can restore them with one Undo before leaving the puzzle.</p>
+<button value="cancel" autofocus>Keep playing</button><button value="clear" id="clearBoard">Clear board</button>
+</form></dialog>
+<script src="game/museum.js"></script><script src="game/logic.js"></script><script src="game/art.js"></script><script src="game/hall.js"></script><script src="game/journal.js"></script><script src="game/glass.js"></script><script src="game/album.js"></script><script src="game/pictures.js"></script><script src="game/natural.js"></script><script src="game/galleries.js"></script><script src="game/hall-glass.js"></script><script src="game/hall-finds.js"></script><script src="game/grand.js"></script><script src="game/fieldbook.js"></script><script src="game/garden.js"></script><script src="game/garden-journal.js"></script><script src="game/puzzle-mode.js"></script><script src="game/toys.js"></script><script src="game/inventions.js"></script><script src="game/civilizations.js"></script><script src="game/critters.js"></script><script src="game/world.js"></script><script src="game/everyday.js"></script><script src="game/nature.js"></script><script src="game/legends.js"></script><script src="game/curios.js"></script><script src="game/favourites.js"></script><script src="game/storeroom.js"></script><script src="game/interface.js"></script><script src="game/borrowed/hall.js"></script><script src="game/exhibition/lantern.js"></script><script src="game/polish.js"></script><script src="game/audio/sounds.js"></script><script src="game/audio/hall-cues.js"></script><script src="game/audio/gallery-cues.js"></script><script src="game/audio/wings.js"></script><script src="game/audio/exhibits.js"></script><script src="game/audio/choices.js"></script><script src="game/audio/mixer.js"></script><script src="game/transfers.js"></script><script src="game/game.js"></script>
+</body></html>

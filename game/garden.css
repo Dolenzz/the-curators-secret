@@ -1,0 +1,46 @@
+/* Two sets of three studies in each drawer. */
+#panel.gardenDrawer #cards{padding:15px 28px 25px;gap:13px 22px}
+.gardenRow{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:29px Georgia;color:#ffe4a9;padding:0 6px}
+.gardenRow span{font:22px 'Segoe UI';color:#f1d39f}
+#panel.gardenDrawer .card{height:252px}
+.gardenDrawer .specimen{height:125px}
+.gardenDrawer .specimen canvas{width:113px}
+.gardenDrawer .pull{height:66px;justify-content:center;gap:15px;width:100%;font-size:26px;text-shadow:0 2px 4px #1a0e08}
+#panel.gardenDrawer .pull button{width:auto;margin:0;padding:14px 30px}
+.gardenCamera{position:absolute;inset:0;transform-origin:0 0}
+.gardenCamera .flight svg{animation-play-state:var(--wings,running)}
+.garden .cinemaButtons button{position:static;width:auto}
+.gardenTrio{position:absolute;inset:0;display:grid;justify-content:center;align-content:center;gap:52px;background:radial-gradient(#173f37,#061918ed);z-index:1}
+.gardenTrio>div{display:flex;gap:35px}
+.gardenTrio small{font-size:30px;color:#f5d69e}
+.gardenTrio figure{margin:0;padding:32px;width:405px;color:#41281c;text-shadow:none;background:linear-gradient(135deg,#eed7a7,#fff1cb,#ecc692);border:9px double #7a4926;box-shadow:0 17px 34px #0007}
+.gardenTrio canvas{width:280px;image-rendering:pixelated;margin-bottom:24px}
+.gardenTrio figcaption{font:29px Georgia}
+#panel.savedGames article{width:860px}
+.saveRow{display:grid;grid-template-columns:1fr 190px;gap:18px;padding-right:12px}
+.saveRow button{margin:8px auto}
+#panel .danger{background:linear-gradient(#923c28,#592117);box-shadow:inset 0 0 0 4px #441a12,inset 0 0 0 5px #cd9261}
+.bookRooms{display:flex;gap:14px;margin:0 0 14px}
+#panel #fieldBook .bookRooms button{font:24px Georgia;flex:1;padding:13px 8px}
+#panel #fieldBook .bookRooms [aria-pressed=true]{background:#f2ce87;color:#382311;box-shadow:inset 0 0 0 4px #8c542f}
+#fieldBook .directory:has(.bookRooms){padding-top:32px}
+#panel #fieldBook .directory:has(.bookRooms) .bookRow{min-height:100px;padding:10px 0}
+#fieldBook .directory:has(.bookRooms) .bookHint{margin-top:14px}
+.relic .natureCard{width:515px;height:390px;border:10px double #8b562b;color:#372112;background:linear-gradient(133deg,#e5c58f,#fff4d5,#e4bb7c);box-shadow:inset 0 0 34px #60280535}
+.natureCard svg{width:430px}
+.relic .natureCard small{color:#663615;font-size:21px}
+.relic .natureCard i{font-size:32px}
+.relic .study5{background:#251f1b;color:#ffe397;border-color:#b68948}
+.relic .study5 small{color:#e7bc7e}
+.study5 svg{border:6px solid #613e21;box-shadow:0 0 32px #f8de923b}
+
+@media(prefers-reduced-motion:no-preference){
+ .flight svg{animation-name:drift;animation-duration:5.3s}
+ .flight svg:nth-child(2){animation-duration:4.2s}
+ .flight svg:nth-child(3){animation-duration:6.7s}
+ .flight .beating{transform-origin:50% 50%;animation:wingbeat .69s ease-in-out alternate infinite;animation-play-state:var(--wings,running)}
+ .flight svg:nth-child(2) .beating{animation-duration:.45s}
+ .flight svg:nth-child(3) .beating{animation-duration:.85s}
+ @keyframes wingbeat{from{transform:scaleX(.32)}to{transform:scaleX(1)}}
+ @keyframes drift{0%{transform:translate(0,0) rotate(18deg)}40%{transform:translate(53px,-41px) rotate(-8deg)}70%{transform:translate(17px,-20px) rotate(-32deg)}100%{transform:translate(-28px,-54px) rotate(-6deg)}}
+}

@@ -1,0 +1,151 @@
+/* The standard puzzle scales with the museum stage. Zoom uses viewport units. */
+#play #puzzleDesk{
+ --gold:#f2cb84;--hair:#d9b5786b;
+ left:1224px;width:526px;padding:1.3em 1.65em 1.35em;
+ font:22px/1.3 "Segoe UI",sans-serif;color:#fff0cc;text-align:center;
+ background:radial-gradient(ellipse 95% 40% at 5% 0%,#215348,transparent),linear-gradient(130deg,#103632,#072624);
+ border:2px solid #d1a255;border-radius:14px;
+ box-shadow:0 12px 33px #0007,inset 0 0 0 5px #0a2926,inset 0 0 0 6px #c49550
+}
+#puzzleDesk:before,#puzzleDesk:after{
+ content:"";pointer-events:none;position:absolute;left:12px;right:12px;height:5px;
+ background:radial-gradient(circle,#ca9e59 1.5px,transparent 2.5px) left/5px 5px no-repeat,
+ radial-gradient(circle,#ca9e59 1.5px,transparent 2.5px) right/5px 5px no-repeat
+}
+#puzzleDesk:before{top:12px}
+#puzzleDesk:after{bottom:12px}
+#puzzleDesk button{
+ display:flex;align-items:center;justify-content:center;gap:.42em;min-height:2em;
+ width:auto;font:inherit;color:inherit;margin:0;padding:0;border:none;
+ border-radius:.25em;background:none;box-shadow:none
+}
+#puzzleDesk button:hover:enabled{background-color:#fbe1a615;color:white;filter:brightness(1.1)}
+#puzzleDesk button:disabled{opacity:.52}
+#puzzleDesk button:focus-visible{outline:3px solid #ffe2a1;outline-offset:2px}
+#puzzleDesk .ico{width:1.16em;height:1.16em;flex:none;color:var(--gold)}
+#puzzleDesk button .ico{color:inherit}
+#puzzleDesk .deskTop,#puzzleDesk #size,#puzzleDesk .divider,
+#puzzleDesk .deskActions,#puzzleDesk #zoomTools,#puzzleDesk .trackRow{
+ display:flex;align-items:center;gap:.5em
+}
+#puzzleDesk .deskTop>.ico{width:1.36em;height:1.36em}
+#puzzleDesk #number,#puzzleDesk #trackStatus{
+ color:var(--gold);font:600 .8em/1.3 "Segoe UI";letter-spacing:.15em;text-transform:uppercase
+}
+#puzzleDesk #boardHelp{margin-left:auto;color:#edd39f;font-size:.87em;min-height:2.1em}
+#puzzleDesk #wing{font:1.84em/1.12 Georgia;margin:.2em 0 .24em;letter-spacing:-.015em;text-align:center;text-wrap:balance}
+#puzzleDesk #size{justify-content:center;flex-wrap:wrap;gap:.2em 1.4em;font-size:.94em}
+#puzzleDesk #size b{font-weight:600;color:var(--gold);position:relative;line-height:1}
+#puzzleDesk .until{margin:0;font:1em/1.25 Georgia;color:#edddbe;text-wrap:balance}
+#puzzleDesk #size:not(.stacked) b:after{content:"";position:absolute;right:-.7em;top:0;height:1em;border-right:1px solid var(--hair)}
+#puzzleDesk .divider{gap:.42em;margin:.8em 0 .65em;color:#d6a763}
+#puzzleDesk .divider:before,#puzzleDesk .divider:after{
+ content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d9ae62b5)
+}
+#puzzleDesk .divider:after{transform:rotate(180deg)}
+#puzzleDesk .divider svg{width:2.2em;height:.63em}
+#puzzleDesk .guidance{display:grid;align-content:center;min-height:7.5em;gap:.42em}
+#puzzleDesk .mouseGuide{
+ display:grid;grid-template-columns:1fr auto;align-items:center;
+ margin-inline:auto;width:min(16.2em,98%);line-height:1.8
+}
+#puzzleDesk .mouseGuide>div{display:flex;gap:.56em;align-items:center}
+#puzzleDesk .mouseGuide>div:nth-child(odd){font-weight:500;color:#f9d395}
+#puzzleDesk .mouseGuide>div:nth-child(even) .ico{width:.92em;height:.92em}
+#puzzleDesk #message{
+ display:block;white-space:pre-line;color:#e5d6b6;font:.94em/1.38 "Segoe UI";
+ min-height:0;margin:0;text-wrap:balance
+}
+#puzzleDesk #message.clueText{
+ font-size:.88em;border-left:2px solid var(--gold);background:#0002;
+ padding:.28em .6em;text-align:left;color:#ffefcf;text-wrap:pretty
+}
+#puzzleDesk .guidance:has(#proof:not([hidden])) .mouseGuide{display:none}
+#proof:not([hidden]){
+ display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.24em .5em;
+ text-align:left;color:#ffdc96;font-size:.88em
+}
+#proof div{display:flex}
+#proof i{flex:1;background:#fff0ce;color:#964938;border:1px solid #836d50;font:.83em/1.15 Georgia;height:1.3em;text-align:center;min-width:0}
+#proof .ink{background:#18483f}
+#proof .certain{box-shadow:inset 0 0 0 2px #ffb840}
+#puzzleDesk .deskActions{gap:0;padding:.44em 0;border-block:1px solid var(--hair);margin:.45em 0 .76em}
+#puzzleDesk .deskActions button{flex:1;color:#ffe6b4;gap:.34em;font-size:.96em}
+#puzzleDesk .deskActions button+button{border-left:1px solid var(--hair);border-radius:0}
+#puzzleDesk #hint,#puzzleDesk #back{
+ width:100%;font:1.16em Georgia;min-height:2.35em;color:#ffe4aa;
+ border:1px solid #e6ba70;gap:.55em
+}
+#puzzleDesk #hint{
+ background:linear-gradient(#23564b,#0e3835);
+ box-shadow:inset 0 0 0 3px #10332f,inset 0 0 0 4px #cfab605e
+}
+#puzzleDesk #back{font-size:1.1em;color:#ffdc95;border-color:#be9b60}
+#puzzleDesk #back svg{width:1em}
+#puzzleDesk #zoomTools{margin:.72em 0;gap:.4em}
+#puzzleDesk #zoomTools button{
+ min-height:1.9em;width:2.12em;border:1px solid #caa86e88;background-color:#011c1b44
+}
+#puzzleDesk #zoomTools #zoomOut{margin-left:auto}
+#puzzleDesk #zoomTools #zoomFit{font-size:.9em;width:3.15em;min-height:2.12em;color:#ffe0a3}
+#puzzleDesk #zoomTools button svg{width:.92em}
+#puzzleDesk #quickSound{
+ background:linear-gradient(125deg,#061f1edb,#071f1d88);
+ border:1px solid #c5a26366;border-radius:.4em;padding:.65em .82em .55em
+}
+#puzzleDesk .trackRow{min-height:3.92em;gap:.42em;border-bottom:1px solid #c99c6655;padding:0 0 .55em;margin-bottom:.24em}
+#puzzleDesk .record{width:2.55em;height:2.55em;flex:none}
+#puzzleDesk .trackInfo{text-align:left;min-width:0;flex:1}
+#puzzleDesk #trackStatus{font-size:.66em;letter-spacing:.13em}
+#puzzleDesk #trackName{margin-top:.18em;font:.96em/1.18 Georgia;text-wrap:balance}
+#puzzleDesk .trackRow button{
+ border:1px solid #caa86e88;border-radius:50%;width:1.94em;height:1.94em;
+ min-height:0;flex:none;color:#ffe4aa
+}
+#puzzleDesk #quickSound button[aria-pressed]{width:100%;gap:.55em}
+#puzzleDesk #quickSound button[aria-pressed] .ico{color:var(--gold)}
+#puzzleDesk #quickSound button span{margin-left:auto;display:flex;align-items:center;color:#f6ddac;font-size:.91em;gap:.5em}
+#puzzleDesk #quickSound button span:after{
+ content:"";height:1.22em;width:2.28em;border-radius:1em;border:1px solid #cba363;
+ background:radial-gradient(circle at 25% 50%,#c7bb9e 29%,transparent 32%),#06201f
+}
+#puzzleDesk #quickSound button[aria-pressed=true] span:after{
+ background:radial-gradient(circle at 75% 50%,#123c34 29%,transparent 32%),var(--foil)
+}
+#puzzleDesk #quickSound+.divider{margin:.36em 0}
+.focusBoard #play #puzzleDesk{
+ width:100%;left:auto;position:relative;top:auto;transform:none;
+ font-size:clamp(14px,min(1.14vw,2.18dvh),19px);padding:1.25em;
+ overflow:auto;max-height:calc(100dvh - 24px);scrollbar-width:thin
+}
+.focusBoard #puzzleDesk #wing{font-size:1.62em}
+.focusBoard #puzzleDesk #size{font-size:.95em}
+.focusBoard #puzzleDesk .guidance{min-height:7.85em}
+.focusBoard #puzzleDesk #message{white-space:normal}
+.focusBoard #puzzleDesk #message.clueText{font-size:.92em}
+.focusBoard #puzzleDesk #trackName{font-size:.96em}
+.focusBoard #puzzleDesk .trackRow{min-height:4em}
+@media(max-width:1210px),(max-height:740px){
+ .focusBoard #play #puzzleDesk{padding:1.15em 1em}
+ .focusBoard #puzzleDesk #number{letter-spacing:.06em}
+ .focusBoard #puzzleDesk .divider{margin:.4em 0}
+ .focusBoard #puzzleDesk .guidance{min-height:8em}
+ .focusBoard #puzzleDesk .deskActions{padding:.28em 0;margin:.4em 0 .6em}
+ .focusBoard #puzzleDesk .deskActions button{gap:.2em}
+ .focusBoard #puzzleDesk #quickSound{padding:.5em}
+ .focusBoard #puzzleDesk #zoomTools{margin:.5em 0}
+ .focusBoard #puzzleDesk .record{width:2em;height:2em}
+ .focusBoard #puzzleDesk .trackRow{gap:.32em}
+ .focusBoard #puzzleDesk #trackName{font-size:.92em}
+ .focusBoard #puzzleDesk #trackStatus{letter-spacing:.06em;font-size:.74em}
+}
+@media(max-aspect-ratio:1/1){
+ .focusBoard #play #puzzleDesk{max-height:100%}
+}
+
+.cellReader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#practice button{touch-action:none;user-select:none}
+@media(max-width:1280px),(max-height:720px){
+ .focusBoard #play:not([hidden]){--side:clamp(280px,26vw,355px)}
+ .focusBoard #puzzleDesk #message.clueText{font-size:1em}
+}

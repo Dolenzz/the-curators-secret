@@ -1,0 +1,11 @@
+# The Curator’s Secret
+
+[Play in your browser](https://dolenzz.github.io/the-curators-secret/)
+
+Restore five museum rooms through 104 nonograms and explore another 100 puzzles in the Storeroom. Choose Story Mode for the illustrated mystery or Puzzle Mode to explore freely.
+
+This playtest is designed for desktop and laptop browsers with a mouse or keyboard. Try **How to play** for a practice row. Left-click to fill, right-click to mark and repeat to clear. Use **G** to focus the grid, arrow keys to move, Space to fill and X to mark.
+
+Progress stays in this browser. Use **Saved games → Export** before switching devices or clearing site data. Use **Import save** to restore a backup in a new slot.
+
+The game files contain story spoilers and puzzle solutions.

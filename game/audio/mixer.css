@@ -1,0 +1,45 @@
+#titleAudio{display:none}
+#stage.outside #titleAudio{display:block;position:absolute;right:40px;top:30px;width:auto;font:24px 'Segoe UI';background:#082826e8;color:#ffe5ac;padding:12px 24px;box-shadow:0 3px 15px #0007;border:1px solid #bf9e65}
+#panel.options #prefs label{padding-block:8px}
+#panel.options #prefs .pref{padding-block:13px}
+#panel.options #prefs #openMix{margin:10px 0}
+#panel.options article{padding-block:28px}
+#panel.audioPanel article{background:var(--enamel);width:930px;padding:40px 64px}
+#panel.audioPanel h2{font:55px Georgia;margin:12px auto 22px}
+#panel.audioPanel p{font:23px/1.4 'Segoe UI';color:#f4daa8;margin:18px 0}
+#panel.audioPanel .mixControls label{display:grid;grid-template-columns:34% 1fr 13%;align-items:center;text-align:left;font:26px Georgia;gap:12px;padding:15px 4px;border-bottom:1px solid #dfbb7454}
+.mixControls input{width:100%;accent-color:#eac278}
+.mixControls output{text-align:right;color:#ffdb97;font:23px 'Segoe UI'}
+.mixSwitches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+#panel .mixSwitches button{font:23px Georgia;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;margin:0;box-shadow:none;background:#092d2b;border:1px solid #aa945e}
+.mixSwitches b{color:#ddcfa9;font:21px 'Segoe UI'}
+.mixSwitches [aria-pressed=true] b{color:#ffdb94}
+#panel.studio article{width:1630px;padding:34px 65px}
+.studio .bench{display:grid;grid-template-columns:1.28fr 1fr;gap:54px}
+#panel.studio h3{font:29px Georgia;text-align:left;color:#f2ca84;margin:14px auto}
+#panel.studio #takes button,#panel.studio #samples button{font:25px Georgia;background:#123f3b;box-shadow:none;border:1px solid #b89861;padding:11px 18px;margin:7px 0;text-align:left}
+#panel.studio #takes button[aria-pressed=true],#panel.audioPanel #closeMix{background:var(--foil);color:#2f2416;box-shadow:var(--bevel)}
+#panel.studio #takes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#panel.studio #takes button{font:22px/1.17 Georgia;padding:8px 10px;margin:0;min-height:75px;display:flex;align-items:center}
+#panel.studio #takes span{flex:0 0 27px}
+#takes span{display:inline-block;width:46px}
+#samples{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#panel.studio #samples button{text-align:center;margin:0}
+#panel.studio footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d5ab6e88;margin-top:26px;padding-top:20px}
+#panel.studio #silence{width:345px;margin:0;font-size:26px}
+#panel.compare article{width:1140px;padding:65px 94px}
+#panel.compare h2{font-size:68px;margin-top:22px}
+#panel.compare p{font-size:26px;margin:15px 15px 35px}
+#pieces,#editions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#panel.compare button{margin:0;font:29px Georgia;background:#0c3532;border:1px solid #b69962;border-radius:8px;box-shadow:none;color:#ffe8ba;padding:18px}
+#panel.compare button:hover{background:#26544c}
+#panel.compare #pieces [aria-pressed=true]{border-color:#ffda89;background:#27564c;box-shadow:inset 0 0 0 2px #efc578}
+#panel.compare #editions [aria-pressed=true]{background:var(--foil);color:#2f2416}
+.compareStrip{margin:35px 0 22px;padding:36px 46px;border-block:1px solid #c49d63aa;background:#051f20a6}
+#panel.compare #piece{font:italic 32px Georgia;letter-spacing:normal;text-transform:none;display:block;margin-bottom:25px}
+#transport{display:grid;grid-template-columns:160px auto 165px;gap:22px;align-items:center;margin-top:26px}
+#transport input{width:100%;accent-color:#ffdb94}
+#transport output{font:24px "Segoe UI";font-variant-numeric:tabular-nums;color:#ffe8ba}
+#panel.compare #compareNote{margin:0;font:italic 24px Georgia}
+#playing{font:italic 29px Georgia;color:#ffde98}
+

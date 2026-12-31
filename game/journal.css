@@ -1,0 +1,65 @@
+#openCase{width:490px;margin:12px auto;padding:15px;font-size:27px}
+#visit{margin-top:14px}
+#home h1{font-size:88px}
+#caseProgress{position:absolute;right:310px;top:20px;width:auto;font-size:26px;background:linear-gradient(#823d2a,#481d19)}
+.quiet #pins,.quiet #caseProgress{display:none}
+#pins button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:74px;height:74px;line-height:1;padding:0;margin:0;font:bold 30px Georgia;
+background:radial-gradient(#af4e32,#621d14);box-shadow:0 0 0 4px #591f14,0 0 0 6px #ebbc72,0 6px 23px #160800,inset 0 0 0 5px #782719,inset 0 0 0 6px #d59355}
+#pins button.found{background:#0d4037;box-shadow:0 4px 12px #000b;width:54px;height:54px;font-size:23px}
+#pins button:hover:after,#pins button:focus-visible:after{content:attr(aria-label);position:absolute;top:115%;left:50%;transform:translateX(-50%);background:#102824;color:#ffedc5;font:23px Georgia;white-space:nowrap;padding:10px 18px;border:1px solid #edc16d;border-radius:5px;z-index:2}
+.binding{position:absolute;inset:84px 185px 78px;display:flex;padding:20px 24px;background:linear-gradient(100deg,#5b2018,#8e4330,#441818);border-radius:30px;border:3px solid #bf8947;box-shadow:0 20px 58px #000d,inset 0 0 0 8px #501912,inset 0 0 0 10px #b98349;color:#42291a}
+.binding article{position:relative;width:50%;padding:48px 51px 36px;border:6px double #b3834d;box-shadow:0 5px 0 #c39860,0 9px 0 #724520;background:linear-gradient(90deg,#e4ba80,#f7dcae 6%,#fff0d0 66%,#f7dfb4 91%,#c2996a);border-radius:18px 6px 6px 18px}
+.binding article:before{content:'';position:absolute;inset:12px;border:1px solid #ab783e94;border-radius:10px;pointer-events:none}
+.binding #rightPage{background:linear-gradient(90deg,#b98d56,#f6dfb7 8%,#fff0d0 62%,#f4d7a4 96%,#e5bb86);border-radius:6px 18px 18px 6px}
+.binding h2{font-size:47px;margin:13px auto 22px;font-weight:bold}
+.binding small{font-size:20px;color:#875024;letter-spacing:3px}
+.binding button{color:#ffebbe;font-size:24px;padding:13px 12px;margin:0}
+#files{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+#files button{font-size:23px;padding:12px 5px}
+#files [aria-pressed=true]{background:linear-gradient(#913f2b,#592117)}
+#files button:disabled{box-shadow:none;background:#eed2a0;color:#664229;border:1px dashed #9f673c;opacity:.92}
+#paperSlip{margin:20px 0 0;background:linear-gradient(155deg,#fff6de,#f6deb0);border:1px solid #c49352;padding:23px 28px;text-align:left;box-shadow:1px 5px 13px #522d1238}
+.binding h3{font-size:32px;margin:0 0 16px;color:#783320}
+#documentBody{font:27px/1.37 Georgia}
+#documentBody p{margin:12px 0 0}
+#documentBody table{font:600 23px/1.5 'Segoe UI';width:100%;border-collapse:collapse;margin:13px 0}
+#documentBody td{border-bottom:1px solid #b37b42;padding:4px 6px}
+#searchHall,#journalFooter{position:absolute;bottom:40px;left:51px;right:51px;width:calc(100% - 102px)}
+#journalFooter{display:flex;gap:18px;align-items:center}
+#journalFooter button{width:195px}
+#journalFooter label{flex:1;font:23px Georgia}
+.binding select{background:#fff2cf;color:#2e2a1c;border:1px solid #9a632e;border-radius:6px;font:25px Georgia;padding:9px}
+#assistance{font-size:22px}
+#caseBody{font:27px/1.35 Georgia}
+#caseBody p{margin:14px 0}
+#caseBody label{display:flex;justify-content:space-between;align-items:center;margin:13px 0;font-size:26px}
+#caseBody label select{width:53%}
+#caseBody .choices{display:flex;gap:12px;margin:14px 0}
+#caseBody button{font-size:25px}
+#caseBody button.secondary{background:#efe0bc;border:1px solid #97562e;color:#6f331b;box-shadow:none}
+#guidance{font:24px/1.3 'Segoe UI';background:#f3d9a9;border-left:4px solid #894729;text-align:left;padding:14px 16px;margin-top:18px}
+#portraits{display:flex;justify-content:center;gap:36px;margin-bottom:18px}
+#portraits figure{margin:0;font:italic 23px Georgia}
+#portraits i{display:block;background:url(../Concepts/01/art/journal.png) -311px -236px/1672px 941px;width:232px;height:281px;margin-bottom:8px;border:1px solid #9d6c30}
+#portraits figure+figure i{background-position:-560px -236px}
+#savemsg{position:absolute;bottom:18px;width:100%;font:22px 'Segoe UI';text-shadow:0 1px 3px black}
+#caseBody .letter{text-align:left;font:italic 28px/1.4 Georgia;padding:8px 22px;border-block:1px solid #a57748}
+
+#caseBody h3{margin:0 0 8px}
+#caseBody p{margin:9px 0}
+#caseBody label{margin:10px 0}
+#caseBody .choices{margin:10px 0}
+#caseBody #guidance{margin-top:10px;padding:10px 14px}
+#caseBody .choices button{padding:11px 9px}
+#caseBody{max-height:578px;overflow-y:auto;padding:0 5px}
+#paperSlip{padding:18px 22px;margin-top:14px;max-height:389px;overflow-y:auto}
+#documentBody{line-height:1.31}
+#docCount{border:0;box-shadow:none;font:600 20px 'Segoe UI';color:#875024;background:transparent;letter-spacing:3px;padding:0}
+#docCount:hover{color:#783320;text-decoration:underline}
+#caseBody .letter{font-size:26px}
+
+#portraits{margin-bottom:10px}
+#portraits i{height:246px;width:205px;background-size:1471.36px 828.08px;background-position:-274px -208px}
+#portraits figure+figure i{background-position:-493px -208px}
+#caseBody{max-height:590px}
+

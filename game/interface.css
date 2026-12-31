@@ -1,0 +1,211 @@
+/* Whitmore Museum · brass, ink and parchment */
+:root{
+ --brass:#ebc581;--cream:#fff0ce;--ink:#102f2e;
+ --enamel:linear-gradient(115deg,#123d38fc,#082628fc 72%);
+ --foil:linear-gradient(112deg,#f4cf81,#ffebaf 38%,#ecc077 79%,#d89c4b);
+ --etch:inset 0 0 0 4px #0b2626,inset 0 0 0 5px #c0995c94,0 9px 21px #060d0e70;
+ --bevel:inset 0 0 0 4px #fce19e,inset 0 0 0 6px #90652d,0 6px 18px #090e0e70;
+}
+:is(#home,#hub,.atlas) svg:not(.flourish){width:33px;height:33px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{border-radius:7px}
+button:focus-visible{outline:4px solid #ffda83;outline-offset:3px}
+button:disabled{opacity:.67}
+#stage.outside{
+ background:linear-gradient(90deg,#02131ae8,#02141ce6 20%,#02141cb0 31%,#02141c33 45%,transparent 58%),center/cover url(../Concepts/01/art/exterior.png)
+}
+#home{width:664px;left:55px}
+#home .title em{display:flex;gap:24px;align-items:center;justify-content:center;font:italic 45px Georgia;color:#ffdd98;letter-spacing:3px;margin-bottom:4px}
+#home .title em::before,#home .title em::after{content:"";width:138px;height:2px;background:linear-gradient(90deg,transparent,#e7b467)}
+#home .title em::after{transform:scaleX(-1)}
+#home h1{font:106px/.99 'Baskerville Old Face',Georgia;letter-spacing:1px;background:linear-gradient(164deg,#ffc56a 5%,#fff1be 38%,#e4a847 58%,#ffdf96 77%,#cd8541);background-clip:text}
+#home h1 span{font-size:113px;letter-spacing:13px;padding-left:13px}
+#seal{margin:13px auto 29px}
+.flourish{display:block;width:475px;margin:auto;color:#edc278;filter:drop-shadow(1px 3px 4px #000)}
+.choices{display:grid;gap:18px;margin:0 auto;width:638px}
+#home #modeMenu button{display:flex;align-items:center;text-align:left;gap:23px;width:100%;padding:23px 30px;margin:0;background:linear-gradient(100deg,#164a43,#09292be8);border:2px solid #d1ac6d;border-radius:9px;box-shadow:var(--etch);color:var(--cream);font-size:37px}
+#home .choices svg{height:45px;width:45px;stroke-width:1.45;color:#f3c575}
+#home .choices svg:last-child{width:30px;margin-left:auto}
+.choices em{display:block;margin-top:6px;font:22px/1.25 'Segoe UI';color:#e3d7b8}
+#home:not(.returning) .choices #freeGame,#home.returning:not(.museumComplete) .choices #continue,#home.museumComplete .choices #storeTitle,
+#hub #dock .route,#panel #resume,#panel #createSave,#guide #closeGuide,#reveal #nextBoard,#reveal #nextBoard[hidden]+#restore,#panel #hallNext{
+ color:#292210;background:var(--foil);box-shadow:var(--bevel);border:2px solid #ffdf9c;text-shadow:none
+}
+#home:not(.returning) #freeGame :is(svg,em),#home.returning:not(.museumComplete) #continue :is(svg,em),#home.museumComplete #storeTitle :is(svg,em),#hub #quickPlay svg,#panel #resume svg{color:#523714}
+#home #modeMenu button:hover,#hub #quickPlay:hover,#reveal #nextBoard:hover,#panel #resume:hover{filter:brightness(1.09)}
+#home footer,#home #learn{display:flex;justify-content:center;align-items:center}
+#home footer{gap:29px;padding:22px 0 0;background:linear-gradient(90deg,transparent,#c39c5c,transparent) center top/100% 1px no-repeat}
+#home #homeFoot button,#home #learn{display:flex;align-items:center;gap:11px;padding:9px 6px;font:25px 'Segoe UI';color:#ffebbf;border:none;background:none;box-shadow:none;margin:0;width:auto}
+#home #learn{margin:25px auto;color:#ffdf99}
+#home footer svg,#home #learn svg{width:29px;height:29px;color:#efbc73}
+#home footer button:hover,#home #learn:hover{color:white;text-decoration:underline;text-underline-offset:7px}
+#home #storage:empty{display:none}
+#home.returning .choices{gap:13px}
+#home.returning #modeMenu button{padding:17px 30px;font-size:32px}
+#home.returning #learn{margin:15px auto}
+#home.returning #seal{margin:6px auto 18px}
+#home.withBonus h1{font-size:87px}
+#slots .saveRow .watchSave{grid-column:1/-1;margin:-10px 0 18px;padding:10px 12px;font:24px Georgia;color:#ffdf9a;background:#0a292b;border:1px solid #ae8a54}
+#slots .saveRow .watchSave:hover{background:#205043}
+#home.withBonus h1 span{font-size:94px}
+#home.withBonus .title em{font-size:37px}
+#home.withBonus #modeMenu button{padding:14px 28px}
+#home.withBonus .flourish{width:395px}
+#home.withBonus #seal{margin:3px auto 12px}
+#home.storyComplete #modeMenu button{padding:11px 26px}
+#home.storyComplete .choices{gap:10px}
+#home.storyComplete #learn{margin:8px auto}
+#home.storyComplete footer{padding-top:14px}
+/* Room signs */
+#hub .location,#hub #dock,#hub .roomActions>button{
+ background:var(--enamel);border:2px solid #cfab67;box-shadow:var(--etch);border-radius:9px
+}
+#hub .location{padding:19px 32px;top:32px;left:36px;pointer-events:none}
+#hub .location small{color:#ffe6af;font:34px Georgia;letter-spacing:0;margin:0}
+#hub .location span{font:23px 'Segoe UI';color:#ede0c2}
+#hub #dock{bottom:26px;gap:1px;padding:13px 16px;z-index:3}
+#hub #dock button{font-size:26px;padding:18px 23px}
+#hub #dock .route{border-radius:6px;padding:16px 29px;margin-right:9px}
+#hub #quickPlay svg{fill:currentColor;width:24px}
+#hub #dock .route svg{color:#523714}
+#hub .roomActions{display:flex;position:absolute;right:36px;top:32px;gap:14px;z-index:3;transition:opacity .3s}
+#hub .roomActions button{position:static;width:auto;margin:0;padding:17px 22px;font-size:25px}
+#hub .roomActions #roomGuide{padding:15px 19px;display:grid;place-items:center;color:var(--brass)}
+#hub .welcome{position:absolute;bottom:141px;left:50%;transform:translateX(-50%);white-space:nowrap;font:26px 'Segoe UI';background:#041d1cec;padding:11px 28px 14px;border:1px solid #cda45d99;box-shadow:0 6px 18px #10090066;border-radius:7px}
+#hub .spot{grid-template-columns:minmax(0,1fr);justify-items:center}
+#hub .spot span{display:flex;gap:13px;align-items:center;padding:12px 20px;background:#092624f5;color:#fff0ca;box-shadow:0 5px 14px #160f08b3,0 0 0 3px #0b251f99;border:1.5px solid #e0b36c;border-radius:6px;font:26px Georgia}
+#hub .spot:not(.exhibit) span{padding:10px 17px;font:23px 'Segoe UI'}
+#hub .spot span svg{width:25px;height:25px;color:#f2c476}
+#hub .spot b{font:600 21px 'Segoe UI';color:#ffda94;border-left:1px solid #efbf6266;padding-left:14px}
+#hub .spot.finished b{color:#e5dcc0}
+#hub .spot:is(:hover,:focus-visible){z-index:2}
+#hub .spot:is(:hover,:focus-visible) span{background:#103f39;outline:2px solid var(--brass)}
+#hub:not(.labels) .exhibit:not(:hover,:focus-visible)::after{
+ content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:18px;height:18px;background:#f6c678;border:5px solid #102d27;outline:2px solid #fadd9f;box-shadow:0 3px 13px #000b
+}
+#hub.idle:not(:focus-within) :is(#dock,.location,.roomActions,.welcome,.spot:not(:hover)){opacity:0}
+#panel .region[aria-current] span{color:#392514;background:var(--foil);border-color:#412210}
+#panel .mapNote{font-size:26px}
+/* Catalogue */
+#panel.atlas .catalog{width:1510px;padding:43px 52px 54px;text-align:left;background:var(--enamel)}
+.catalog header,.catalog .directory,.catalog #rooms button,.catalog #stacks button div,.catalog #catFoot button{display:flex;align-items:center}
+.catalog header{gap:37px;margin-bottom:27px}
+.catalog header span{font:25px 'Segoe UI';margin-left:auto;color:#f6d597}
+#panel .catalog header h2{margin:8px 0 0;font-size:54px}
+#panel .catalog #catBack{background:#0b2f2d;width:auto;font-size:26px;padding:17px 30px;margin:0}
+.catalog .directory{align-items:stretch;gap:33px;border-top:1px solid #be9c5b80;padding-top:33px}
+#rooms{display:grid;grid-template-rows:repeat(5,1fr);gap:10px;width:425px}
+#panel #rooms button{margin:0;gap:21px;text-align:left;padding:21px 23px;box-shadow:none;background:#051d1e57;border:1px solid #b998595e;font-size:30px}
+#panel #rooms button[aria-pressed=true]{background:var(--foil);color:#352715;box-shadow:var(--bevel);border:1px solid #ffecb8}
+#panel #rooms button[aria-pressed=true] :is(em,svg){color:#53360d}
+#rooms em{display:block;font:22px 'Segoe UI';margin-top:7px;color:#eed198}
+.listings{flex:1;display:flex;flex-direction:column;gap:20px}
+#banner{height:181px;border-radius:7px;border:1px solid #dfb873;padding:36px;background:linear-gradient(90deg,#031d1dfa, #051e1cc7 37%,transparent 90%),var(--plate) center 44%/cover;display:flex;flex-direction:column;justify-content:center;text-shadow:0 3px 9px #000}
+#banner h3{font:47px Georgia;margin:9px 0 0}
+#panel #stacks{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#panel #stacks button{display:block;text-align:left;padding:22px 26px;background:linear-gradient(110deg,#18504a,#103633);border:1.5px solid #c4a16d;box-shadow:0 4px 8px #06181766}
+#stacks button div{justify-content:space-between}
+#stacks small{font:22px 'Segoe UI';letter-spacing:0;color:#ebd9b6}
+#panel #stacks svg{width:28px;height:28px}
+#panel #stacks strong{display:block;font:34px Georgia;margin:12px 0 18px}
+#panel #stacks span{font:22px 'Segoe UI';color:#ffdb94}
+.segments{display:flex;gap:4px}
+.segments i{background:#061c1b;border:1px solid #ad995f;width:22px;height:11px}
+.segments .solved{background:#f4c77d}
+.segments .begun{background:linear-gradient(90deg,#f4c77d 50%,#061c1b 50%)}
+#panel #catFoot{margin:auto 0 0}
+#panel #catFoot button{gap:14px;justify-content:center;font-size:28px;padding:18px}
+#panel #catFoot button:only-child{width:100%}
+#panel #resume{background:var(--foil);color:#302210}
+/* Puzzle desk */
+#play #paper{width:1010px;height:1010px;left:170px;top:35px;outline:2px solid #ecca8a;outline-offset:2px}
+#reveal aside{background:var(--enamel)}
+#reveal #name{font-size:56px}
+#reveal #afterCount{font-size:25px}
+#reveal #gallery{font-size:29px}
+#reveal #collect{border:1px solid #b89963;box-shadow:none;background:#102e2e}
+#panel .card:hover{color:#412b1e}
+#panel .card:focus-visible{color:#412b1e;filter:none}
+#panel .card .miniGrid{background-color:#fffbeb77}
+#panel .card .state{letter-spacing:.4px}
+#panel .card:has(canvas) .state{color:#205542}
+#panel .card:has(canvas)::after{content:"✓";color:#f9da92;background:#174840;border:2px solid #917135;position:absolute;top:12px;right:12px;width:34px;height:34px;font:24px/34px 'Segoe UI';border-radius:50%}
+#panel article.results,#panel .history,#panel.savedGames article,#panel.options article{background:var(--enamel)}
+#matches,#slots{scrollbar-color:#d8b16e #071e20;scrollbar-gutter:stable;padding:6px}
+#panel #matches button{background:#10413b;border:1px solid #aa925c;box-shadow:none}
+#panel #matches .entry span{font-size:23px}
+.results #summary{border:0}
+#panel.options article{width:820px;padding:38px 60px}
+#panel.options #prefs .pref{background:none;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #d5b97655;margin:0;padding:16px 12px;font-size:28px}
+.pref span{font:600 21px 'Segoe UI';width:84px;border-radius:20px;border:1px solid #cba064;padding:4px}
+.pref[aria-pressed=true] span{color:#262215;background:var(--foil)}
+#prefs label{padding:21px 12px}
+#prefs input{height:28px}
+#panel.options #prefs button:not(.pref){font-size:26px;padding:13px}
+#guide{margin:auto;width:min(600px,95vw);max-height:94vh;overflow:auto;text-align:left;color:#fff0cf;background:var(--enamel);font:17px/1.4 'Segoe UI';padding:clamp(19px,4vh,34px);border:4px double #e4b970;box-shadow:0 22px 90px #0009;border-radius:10px}
+#guide::backdrop{background:#031416c4}
+#guide h2{font:38px Georgia;margin:7px 0}
+#guide small{font-size:13px;color:#f1c177;letter-spacing:1.6px}
+#guide p{margin:12px 0}
+#guide strong{color:#ffdb8d}
+.example,#practice{display:flex;align-items:center;justify-content:center}
+.example{gap:15px;margin:17px auto 10px}
+#practice{border:2px solid #d5ad72}
+#practice button{width:min(48px,11vw);aspect-ratio:1;padding:0;border-radius:0;border:1px solid #856c49;margin:0;box-shadow:none;background:#ffedc3}
+#practice button[aria-pressed=true]{background:#20564b;box-shadow:inset 0 0 0 2px #ffe9b7}
+#practice button:focus-visible{position:relative;outline:3px solid #de923a;outline-offset:-5px}
+#practice.correct{outline:2px solid #ffc960;outline-offset:3px}
+#practiceText{color:#ffdb93;text-align:center;font-size:16px}
+#guide #closeGuide{padding:11px;margin:18px 0 0;font-size:20px}
+@media(prefers-reduced-motion:no-preference){
+ #home:not([hidden]) .title,#home:not([hidden]) #seal{animation:enter .55s ease-out}
+ #home .choices button,.card,#stacks button{transition:filter .2s,transform .18s}
+ #home #modeMenu button:hover,#stacks button:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){.spot span,#hub *,#panel .card{transition:none}}
+
+#home #modeMenu span{min-width:0}
+#home #modeMenu button:hover{filter:brightness(1.08)}
+#panel .partial .miniGrid{position:relative;box-shadow:0 0 0 5px #f3ca78}
+.miniGrid i{position:absolute;background:#12403b}
+.miniGrid .cross{background:linear-gradient(45deg,transparent 43%,#a3422d 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#a3422d 43% 57%,transparent 57%)}
+#panel .card.partial .state{color:#7b360e}
+#panel #matches button{height:131px;padding:11px 19px}
+#panel #matches small{margin-bottom:2px}
+#matches{height:572px}
+#panel #matches button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#matches{grid-template-columns:repeat(4,minmax(0,1fr))}
+#practice button.marked::after{content:"×";font:27px Georgia;color:#873d26}
+#home:has(#storage:not(:empty)) h1{font-size:87px}
+
+#hub .spot span{transition:opacity .15s, transform .15s}
+#panel .card .miniGrid{overflow:hidden}
+#home #modeMenu button svg:last-child{margin-left:auto}
+#panel .catalog #rooms button:hover:enabled{filter:brightness(1.12)}
+#panel .catalog #rooms button:disabled{opacity:.79}
+#panel button:focus-visible{outline-offset:1px}
+@media(prefers-reduced-motion:reduce){#hub .spot span{transition:none}}
+
+#panel.gardenDrawer .specimen{height:128px;flex:none}
+#panel.gardenDrawer .miniGrid{height:103px;width:103px}
+#panel.gardenDrawer .specimen canvas{width:112px}
+#panel.gardenDrawer .card{padding:8px 14px}
+#panel.gardenDrawer .card .caption{font-size:30px}
+#panel.gardenDrawer .card small{font-size:20px}
+#panel.gardenDrawer .card:has(canvas)::after{width:26px;height:26px;font:19px/26px 'Segoe UI'}
+#panel.gardenDrawer .card:has(canvas) small{max-width:87%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+
+#slots .bonusTotal{font:22px 'Segoe UI';color:#ffe5ac}
+
+#panel.manageSaves article{width:1040px;max-height:1000px;overflow-y:auto;padding:42px 58px}
+.manageSaves #slots{max-height:483px}
+#slots .saveRow.portable{grid-template-columns:minmax(0,1fr) 162px 156px;gap:12px}
+#slots .portable button{padding:15px 9px}
+#slots .portable button:first-child:disabled{opacity:1;color:#ffdf99;border-color:#c69955}
+#slots .portable .watchSave{margin:-8px 0 16px;padding:12px}
+#panel .saveRow button{width:100%;min-width:0}
+#panel .saveRow .bonusTotal{display:inline-block;margin-top:6px}
+#slotInfo:empty{display:none}
+#panel #slotInfo{font:23px/1.35 'Segoe UI';color:#ffe3a6}
+#panel #importSave{border-color:#dbae63;width:100%}
+#panel #previewSummary{font:26px/1.6 'Segoe UI';color:#ffe3a6;background:#06242174;border-block:1px solid #ceaa6d7f;padding:20px}

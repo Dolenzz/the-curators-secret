@@ -1,0 +1,86 @@
+#prefs button{padding:14px 23px;margin:12px auto}
+#home #storeTitle,#dock #storeDock,#panel #storeMap,#reveal:not(.bonusReveal) #nextBoard.storeLink{
+ color:#ffebad;background:linear-gradient(#84502a,#4c2417);border:2px solid #edc16d;
+ box-shadow:0 5px 12px #0006,inset 0 0 0 4px #422514,inset 0 0 0 5px #aa8447;
+}
+#home #storeTitle{width:402px}
+#panel #storeMap{right:22px;left:auto}
+#panel #storeMap:disabled{opacity:1;color:#f8deb5;background:#492e21}
+#panel.store,#panel.bonusCase{background:#180f09;isolation:isolate}
+#panel.store:before,#panel.bonusCase:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080d12a3,transparent 58%),center/cover url(wings/storeroom.png);filter:brightness(var(--light,1))}
+#panel.bonusCase:before{filter:brightness(.45)}
+.store section{position:absolute;top:50%;left:94px;transform:translateY(-50%);width:620px;text-align:left}
+.store h2{font:74px Georgia;margin:12px 0;color:#ffe6b4;text-shadow:0 4px 15px #000}
+.storeCount{font:27px Segoe UI;color:#fff2d8;text-shadow:0 3px 5px black}
+#shelves{margin:20px 9px 0;display:flex;gap:12px}
+#panel #shelves button{margin:0;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-size:25px;white-space:nowrap;background:#102b27}
+#panel #shelves button[aria-pressed=true]{background:linear-gradient(#ffebba,#dea95e);color:#36220e;box-shadow:inset 0 0 0 3px #764a1b}
+#shelves span{font:600 20px "Segoe UI"}
+#crateList{margin:6px 0 8px;max-height:690px;overflow:auto;padding:9px}
+#panel #crateList button{text-align:left;margin:0 0 7px;padding:10px 30px 10px;font-size:30px;box-shadow:0 5px 12px #0006,inset 0 0 0 6px #12332b,inset 0 0 0 7px #aa8447}
+#crateList small{display:inline-block;letter-spacing:1px;margin-right:16px}
+#crateList button span{float:right;font:22px/34px Segoe UI;color:#ffda8f}
+.trinkets{display:flex;justify-content:space-between;margin-top:5px}
+.trinkets canvas{width:37px;height:37px;padding:2px;image-rendering:pixelated;border-bottom:2px solid #c59c5c}
+.trinkets canvas[aria-hidden]{background:radial-gradient(circle,#e2c68f 10%,transparent 13%),#071f1fa8}
+.trinkets canvas:not([aria-hidden]){background:#fff1ce;border-radius:3px}
+.storeActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 9px}
+#panel .storeActions button{margin:0;width:auto;flex:auto;padding:16px 10px;font-size:25px}
+#panel .storeActions #storeBack{width:100%;padding:7px}
+#relicChest{left:46%;top:32%}
+#critterChest{left:77%;top:39%}
+#toyChest{left:78%;top:77%}
+#inventionChest{left:90%;top:34%}
+#worldChest{left:46%;top:54%}
+#everydayChest{left:65%;top:68%}
+#natureChest{left:77%;top:40%}
+#legendsChest{left:51%;top:31%}
+#curiosChest{left:49%;top:58%}
+#favouritesChest{left:84%;top:73%}
+#panel .chest{position:absolute;margin:-46px;padding:0;display:grid;place-items:center;background:none;border:0;box-shadow:none;width:92px;height:92px}
+.chest b{display:grid;place-items:center;width:67px;height:67px;background:radial-gradient(#77411f,#391b0e);border:5px double #f5c983;border-radius:50%;box-shadow:0 5px 18px #190d0099;color:#fff0c0;font:28px Georgia}
+.chest.packed b{background:#103a33}
+.chest.packed b:after{content:'✓';position:absolute;right:4px;bottom:7px;background:#d8b267;color:#192f29;border-radius:50%;font:bold 19px/26px Segoe UI;width:26px}
+.chest span{position:absolute;top:94%;white-space:nowrap;padding:12px 20px;background:#25180ff7;border:4px double #e9bc6a;border-radius:7px;box-shadow:0 7px 30px #140800;visibility:hidden;pointer-events:none}
+.chest:is(:hover,:focus-visible,.paired){z-index:1}
+.chest:is(:hover,:focus-visible,.paired) span{visibility:visible}
+.chest:is(:hover,:focus-visible,.paired) b{background:#ffe2a8;color:#32260e}
+#crateList .paired{filter:brightness(1.35)}
+.store .dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.store .dust:before{content:'';position:absolute;inset:-30%;background:radial-gradient(circle,#fff1b7 1px,transparent 3px) 0 0/245px 191px,radial-gradient(circle,#fff7dc 1px,transparent 2px) 0 0/147px 217px;opacity:.36;mask-image:linear-gradient(120deg,transparent 30%,black 55%,transparent 80%)}
+@media(prefers-reduced-motion:no-preference){
+ .store .dust:before{animation:floatDust 24s ease-in-out infinite alternate}
+ @keyframes floatDust{to{transform:translate(-91px,136px)}}
+}
+#panel.bonusCase .cabinet{width:1640px}
+.bonusCase #cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bonusCase .card .caption{font-size:26px;line-height:1.04}
+#reveal.bonusReveal #name{font-size:51px}
+#play aside:has(#wing){padding-bottom:20px}
+
+
+/* A quiet invitation after the exhibition. Keep the window and toy train visible. */
+#storeNotice::backdrop{background:rgba(2,12,14,.81)}
+#storeNotice{margin:auto;padding:0;width:min(92vw,910px,164dvh);max-width:96vw;max-height:94dvh;overflow:auto;border:1px solid #ebcb80;border-radius:10px;box-shadow:0 22px 80px #000b;color:#fff0ca;background:linear-gradient(90deg,#061f20 0%,#092624f2 27%,#082522c9 43%,#0b171730 68%,transparent 85%),url(wings/storeroom.png) center/cover}
+#storeNotice article{position:relative;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:min(52vw,514px,91dvh);margin:6px;padding:clamp(17px,3.6vh,40px) 50% clamp(17px,3.6vh,40px) 3%;border:1px solid #c39a59b0;border-radius:5px}
+#storeNotice .storeSeal{display:flex;gap:15px;align-items:center;margin-bottom:10px;color:#ffd680}
+#storeNotice .storeSeal:before,#storeNotice .storeSeal:after{content:"";width:58px;height:1px;background:linear-gradient(90deg,transparent,#f6d18a)}
+#storeNotice .storeSeal:after{transform:scaleX(-1)}
+#storeNotice svg{height:clamp(26px,5.6vh,46px);width:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#storeNotice small{font:600 clamp(12px,1.6vw,15px) 'Segoe UI';text-transform:uppercase;letter-spacing:.22em;color:#f0c272}
+#storeNotice h2{font:normal clamp(30px,4.8vw,54px)/1.04 Georgia;letter-spacing:-.025em;margin:12px 0;color:#fff1cc}
+#storeNotice p{font:clamp(16px,1.9vw,20px)/1.5 'Segoe UI';color:#f5ecd8;max-width:315px;margin:4px 0 20px;text-wrap:balance}
+#storeNotice strong{white-space:nowrap;color:#ffdb8f;font-weight:600}
+#storeNotice button{width:min(100%,300px);margin:3px 0 0;padding:14px 10px;font:clamp(17px,2vw,21px) Georgia}
+#storeNotice #visitBonus{background:var(--foil);color:#28200f;box-shadow:var(--bevel);border:1px solid #ffe1a1}
+#storeNotice #visitBonus:hover{filter:brightness(1.09)}
+#storeNotice #laterBonus{background:none;box-shadow:none;border:0;padding:11px;color:#ffeabe;font-size:17px}
+#storeNotice #laterBonus:hover{text-decoration:underline}
+@media(max-width:780px),(max-height:500px){
+ #storeNotice{width:min(92vw,510px);background:linear-gradient(#071e20aa,#081f20ed 45%),url(wings/storeroom.png) 75% center/cover}
+ #storeNotice article{padding:18px 12px;min-height:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #storeNotice[open]{animation:openStoreNotice .5s ease-out}
+ @keyframes openStoreNotice{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}

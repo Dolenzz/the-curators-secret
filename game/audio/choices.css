@@ -1,0 +1,82 @@
+#panel.audioPanel .audioActions{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#panel.audioPanel .audioActions button{margin:0;font:28px Georgia}
+
+#musicSheet{max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px);margin:auto;
+ padding:24px 32px;width:934px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#c39f63 #102c2a;
+ background:radial-gradient(ellipse at 50% -30%,#21554c,transparent 68%),#092a2a;
+ color:var(--cream);text-align:center;border:2px solid var(--brass);box-shadow:var(--etch);border-radius:13px;font:16px/1.3 'Segoe UI',sans-serif}
+#musicSheet::backdrop{background:#001213ad}
+#musicSheet [hidden]{display:none}
+#musicSheet :focus-visible{outline:2px solid #ffe198;outline-offset:2px}
+#musicSheet button,#musicSheet select{display:inline-flex;align-items:center;justify-content:center;
+ margin:0;width:auto;min-height:36px;padding:7px 15px;color:var(--cream);background:#0e3936;
+ font:17px Georgia;border:1px solid #b49660;border-radius:6px;box-shadow:none}
+#musicSheet button:enabled:hover{background:#1c5049;filter:none}
+#musicSheet select{font:16px 'Segoe UI';padding:4px 10px;cursor:pointer;background:#062422}
+#musicSheet svg{width:18px;height:18px;fill:currentColor}
+#musicSheet #musicClose{position:absolute;top:16px;right:16px;width:36px;border:0;padding:0;font:26px Georgia;color:#f6d394;background:transparent}
+#musicSheet #musicClose:hover{background:#ffffff15}
+#musicSheet .recordLabel{font:600 12px 'Segoe UI';letter-spacing:2.8px;text-transform:uppercase;color:#f2c783}
+#musicSheet h2{font:normal 36px/1.1 Georgia;margin:4px 0 16px;color:var(--cream)}
+#musicSheet :is(.musicOptions,.listTools,.libraryActions,.levelRow,.transport){display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#musicSheet .musicOptions{border-block:1px solid #ba955b77;padding:12px 0;justify-content:space-between}
+#musicSheet label{cursor:pointer;display:flex;align-items:center;gap:9px}
+#musicSheet input{accent-color:#f3ca81;margin:0;cursor:pointer}
+#musicSheet input[type=checkbox]{width:17px;height:17px;flex:none}
+#musicSheet .listTools{padding:8px 0;gap:6px}
+#musicSheet .listTools button{font:15px 'Segoe UI';color:#ffdaa0;padding:5px 9px;background:transparent;border-color:transparent}
+#musicSheet .listTools button:hover{background:#ffffff10;border-color:#c2aa7d66}
+#musicSheet #selectionCount{margin-left:auto;font-variant-numeric:tabular-nums}
+#musicSheet .trackShelf{display:grid;grid-template-rows:repeat(8,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:5px 22px;text-align:left}
+#musicSheet .trackRow{display:flex;align-items:center;gap:10px;padding:3px 6px 3px 13px;min-height:45px;
+ background:#031e20a1;border:1px solid #b8965b44;border-radius:5px}
+#musicSheet .trackRow:has([aria-pressed=true]){border-color:var(--brass);background:#22544c}
+#musicSheet .trackRow:has(input:checked){background-color:#1c4a4263}
+#musicSheet .trackRow:hover{border-color:#b8965b}
+#musicSheet .trackRow label{font:18px Georgia;flex:1;align-self:stretch;gap:13px}
+#musicSheet .trackRow span{font:14px 'Segoe UI';font-variant-numeric:tabular-nums;color:#dfc99f}
+#musicSheet .trackRow button{flex:none;padding:0;width:30px;min-height:30px;border-radius:50%;background:#052326;color:#ffdc97;border-color:#b6945d99}
+#musicSheet .trackRow svg{width:15px;height:15px}
+#musicSheet .libraryActions{margin-top:18px;gap:12px}
+#musicSheet .libraryActions button{min-height:41px;padding-inline:22px}
+#musicSheet #previewStatus{margin-right:auto;color:#f4d6a0;font:italic 16px Georgia}
+#musicSheet :is(#saveMusic,#playPiece,[aria-pressed=true]):is(button){background:var(--foil);color:#302410;border-color:#fad99c}
+#musicSheet :is(#saveMusic,#playPiece,[aria-pressed=true]):enabled:hover{filter:brightness(1.1)}
+#musicSheet.compact{width:412px;padding:32px}
+#musicSheet.compact h2{font-size:30px;margin:13px 0 8px}
+#musicSheet #musicMode{font:italic 17px Georgia;color:#e4c695}
+#musicSheet .transport{justify-content:center;margin:23px auto}
+#musicSheet .transport button{border-radius:50%;width:44px;height:44px;padding:0}
+#musicSheet #prevPiece svg{transform:scaleX(-1)}
+#musicSheet #playPiece{width:56px;height:56px}
+#musicSheet #playPiece svg{width:24px;height:24px}
+#musicSheet .levelRow{padding:17px 0;border-top:1px solid #bb9b625e;font-size:15px;gap:10px}
+#musicSheet .levelRow input{min-width:55px;flex:1}
+#musicSheet output{font-variant-numeric:tabular-nums;text-align:right;width:40px}
+#musicSheet #editPlaylist{width:100%;padding:10px}
+@media(max-height:740px){
+ #musicSheet.library{padding-block:16px}
+ #musicSheet h2{font-size:31px;margin-bottom:10px}
+ #musicSheet .trackRow{min-height:38px;padding-block:2px}
+ #musicSheet .musicOptions{padding-block:8px}
+ #musicSheet .listTools{padding-block:4px}
+ #musicSheet .libraryActions{margin-top:12px}
+}
+@media(max-width:865px){
+ #musicSheet.library{padding-inline:18px}
+ #musicSheet .trackShelf{column-gap:10px}
+ #musicSheet .trackRow label{font-size:16px;gap:8px}
+ #musicSheet .musicOptions{gap:10px}
+ #musicSheet #repeatChoice{order:3}
+}
+@media(max-width:750px){
+ #musicSheet .trackShelf{grid-template-rows:none;grid-template-columns:1fr;grid-auto-flow:row}
+ #musicSheet .musicOptions,#musicSheet .listTools,#musicSheet .libraryActions{justify-content:center}
+ #musicSheet #previewStatus,#musicSheet #selectionCount{margin:auto;flex-basis:100%}
+ #musicSheet .libraryActions button{padding-inline:12px}
+ #musicSheet .listTools button{padding-inline:4px;font-size:14px}
+ #musicSheet .recordLabel{letter-spacing:1.6px}
+ #musicSheet h2{font-size:28px}
+ #musicSheet.compact{padding-inline:22px}
+}
+
