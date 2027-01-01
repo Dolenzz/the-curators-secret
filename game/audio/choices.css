@@ -27,8 +27,8 @@
 #musicSheet .listTools button{font:15px 'Segoe UI';color:#ffdaa0;padding:5px 9px;background:transparent;border-color:transparent}
 #musicSheet .listTools button:hover{background:#ffffff10;border-color:#c2aa7d66}
 #musicSheet #selectionCount{margin-left:auto;font-variant-numeric:tabular-nums}
-#musicSheet .trackShelf{display:grid;grid-template-rows:repeat(8,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:5px 22px;text-align:left}
-#musicSheet .trackRow{display:flex;align-items:center;gap:10px;padding:3px 6px 3px 13px;min-height:45px;
+#musicSheet .trackShelf{display:grid;grid-template-rows:repeat(9,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:5px 22px;text-align:left}
+#musicSheet .trackRow{display:flex;align-items:center;gap:10px;padding:3px 6px 3px 13px;min-height:40px;
  background:#031e20a1;border:1px solid #b8965b44;border-radius:5px}
 #musicSheet .trackRow:has([aria-pressed=true]){border-color:var(--brass);background:#22544c}
 #musicSheet .trackRow:has(input:checked){background-color:#1c4a4263}
@@ -80,3 +80,11 @@
  #musicSheet.compact{padding-inline:22px}
 }
 
+
+@media(max-height:790px) and (min-width:751px){
+ #musicSheet:not(.compact){padding-block:14px}
+ #musicSheet .trackShelf{row-gap:3px}
+ #musicSheet .trackRow{min-height:34px;padding-block:1px}
+ #musicSheet .musicOptions{padding:7px 0}
+ #musicSheet .listTools{padding:4px 0}
+}

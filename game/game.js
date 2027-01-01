@@ -350,7 +350,7 @@ $('restartPrompt').onclose=()=>{
   canvas.focus({preventScroll:true});
 };
 window.onkeydown=e=>{
-  if($('musicSheet')?.open||borrowed.dialogOpen||$('saveWarning')?.open||$('keepsakeView')?.open)return;
+  if($('listening')?.open||$('musicSheet')?.open||borrowed.dialogOpen||$('saveWarning')?.open||$('keepsakeView')?.open)return;
   if($('restartPrompt').open||$('guide').open)return;
   if(activeShow){
     if(e.key==='Escape')activeShow.end();
@@ -389,6 +389,7 @@ window.onkeydown=e=>{
 };
 $('souvenir').onclick=showKeepsake;
 soundscape.init();
+setupListeningRoom();
 setupGridTools();
 if(award()>=0)persist();
 const remaining=exhibits.findIndex((_,i)=>!records[i]?.won);

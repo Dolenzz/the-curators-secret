@@ -10,56 +10,89 @@ const soundscape=(()=>{
  const tracks={},clips={},groups={},voices=new Set();
  // Stable identifiers are also used by older saved queues.
  const musicLibrary={
-   dust:["Dust in the Afternoon Light","piano"],
-   glass:["Under Glass","pluck"],
-   quay:["Along the Quay","pluck"],
-   vellum:["The Reading Room","wind"],
-   margin:["In the Margins","piano"],
-   cove:["The Sheltered Cove","pluck"],
-   linden:["Linden Walk","wind"],
-   thread:["The Blue Thread","strings"],
-   pages:["Uncut Pages","piano"],
-   watercolor:["Watercolor Garden","pluck"],
-   postmark:["An Unused Stamp","wind"],
-   pendulum:["The Quiet Hour","strings"],
-   linen:["Sun on Linen","wind"],
-   brassleaf:["A Leaf of Brass","pluck"],
-   nightdesk:["After Visiting Hours","piano"],
-   paperkite:["Paper Kites","strings"]
- };
- const lengths={"margin":132,"cove":149,"linden":151,"thread":150,"pages":144,"watercolor":155,"postmark":142,"pendulum":140,"linen":150,"brassleaf":149,"nightdesk":147,"paperkite":146,"dust":121,"glass":119,"quay":98,"vellum":112};
+  "margin": [
+    "Carbon Paper"
+  ],
+  "cove": [
+    "The Sheltered Cove"
+  ],
+  "linden": [
+    "The Old Maple"
+  ],
+  "thread": [
+    "A Sheltered Corner"
+  ],
+  "pages": [
+    "Between the Pages"
+  ],
+  "watercolor": [
+    "Fern Shadows"
+  ],
+  "postmark": [
+    "A Postcard from Home"
+  ],
+  "pendulum": [
+    "The Quiet Passage"
+  ],
+  "linen": [
+    "A Table by the Window"
+  ],
+  "brassleaf": [
+    "The Brass Key"
+  ],
+  "nightdesk": [
+    "After Closing Time"
+  ],
+  "paperkite": [
+    "The Long Way Home"
+  ],
+  "dust": [
+    "Dust in the Afternoon Light"
+  ],
+  "glass": [
+    "Through the Glass Roof"
+  ],
+  "quay": [
+    "The Curator’s Desk"
+  ],
+  "vellum": [
+    "The Reading Room"
+  ],
+  "lamp": [
+    "A Pool of Lamplight"
+  ],
+  "autumn": [
+    "Whitmore in Autumn"
+  ]
+};
+ const lengths={"margin": 167, "cove": 179, "linden": 194, "thread": 215, "pages": 213, "watercolor": 230, "postmark": 195, "pendulum": 218, "linen": 224, "brassleaf": 130, "nightdesk": 218, "paperkite": 106, "dust": 229, "glass": 192, "quay": 188, "vellum": 194, "lamp": 187, "autumn": 223};
  const allTracks=Object.keys(lengths);
  const modes={shuffle:'Shuffle',order:'In order',repeat:'Repeat one'};
- let playlist=allTracks.slice(),mode='shuffle',breaks=true;
+ let playlist=allTracks.slice(),mode='shuffle',breaks=false;
  let puzzleVolume=Number(get(pref('puzzleVolume'),'46'));
  if(!(puzzleVolume>=0&&puzzleVolume<=100))puzzleVolume=46;
  let controls,preview=null,previewId='';
  try{
    const saved=JSON.parse(get(pref('playlist'),'null'));
    if(Array.isArray(saved?.songs)){
-     const songs=allTracks.filter(k=>saved.songs.includes(k));
+     const songs=!saved.edition&&allTracks.slice(0,16).every(k=>saved.songs.includes(k))?allTracks.slice():allTracks.filter(k=>saved.songs.includes(k));
      if(songs.length){
        playlist=songs;breaks=saved.breaks!==false;
        if(Object.hasOwn(modes,saved.mode))mode=saved.mode;
      }
    }
  }catch{}
- const family=k=>musicLibrary[k]?.[1];
- const previousTracks=['dust','glass','quay','vellum'];
+ // The Old Maple was supplied as MP3. Match its loudness without transcoding.
+ const trim=k=>k==='linden'?.716:1;
  let zone='',room='',selected='',waiting=0,lastTap=-Infinity,tap=0,mark=0;
  let sleeping=false,showing=false,paused=false,lab=false;
- // Each piece plays once. Leave enough different instruments in the
- // remaining bag to separate even the most numerous family at the end.
+ // Draw without replacement and avoid repeats at the boundary.
  let past=[],future=[];
  let remaining=[],recent=[],position=0,desk='',lastSave=0;
  function drawTrack(){
    if(!remaining.length)remaining=playlist.slice();
-   const counts={};
-   for(const k of remaining)counts[family(k)]=(counts[family(k)]||0)+1;
-   const urgent=Object.keys(counts).find(f=>counts[f]>remaining.length/2);
-   const legal=remaining.filter(k=>family(k)!==family(recent[0])&&(!urgent||family(k)===urgent));
    const alternatives=remaining.filter(k=>k!==recent[0]);
-   const pool=legal.length?legal:alternatives.length?alternatives:remaining;
+   const pool=alternatives.length?alternatives:remaining;
    const fresh=pool.filter(k=>!recent.includes(k));
    const choices=fresh.length?fresh:pool;
    const k=choices[Math.floor(Math.random()*choices.length)];
@@ -68,7 +101,7 @@ const soundscape=(()=>{
  }
  try{
    const q=JSON.parse(get(pref('queue'),'null'));
-   if(q&&[q.remaining,q.recent].every(a=>Array.isArray(a)&&a.every(k=>playlist.includes(k)))&&
+   if(q?.version===4&&[q.remaining,q.recent].every(a=>Array.isArray(a)&&a.every(k=>playlist.includes(k)))&&
       q.recent.length&&q.recent.length<=4&&new Set(q.remaining).size===q.remaining.length&&
       // After Previous, the newest draw is at the far end of the forward history.
       !q.remaining.includes(Array.isArray(q.future)&&q.future.length?q.future[0]:q.recent[0])){
@@ -76,15 +109,12 @@ const soundscape=(()=>{
      for(const [stack,list] of [[past,q.past],[future,q.future]]){
        if(Array.isArray(list))stack.push(...list.filter(k=>playlist.includes(k)).slice(-32));
      }
-     // Expand the four-track queue once, preserving its playhead and unused pieces.
-     if(!q.version&&[...remaining,...recent].every(k=>previousTracks.includes(k)))
-       remaining.push(...playlist.filter(k=>!previousTracks.includes(k)));
      position=Number.isFinite(q.position)&&q.position>0?q.position:0;
    }
  }catch{}
  if(!desk){desk=mode==='shuffle'?drawTrack():playlist[0];recent=[desk]}
  function saveQueue(seconds){
-   put(pref('queue'),JSON.stringify({version:3,remaining,recent,position:seconds,past,future}));
+   put(pref('queue'),JSON.stringify({version:4,remaining,recent,position:seconds,past,future}));
  }
  function bookmark(){
    if(lab||!tracks[desk])return;
@@ -122,7 +152,7 @@ const soundscape=(()=>{
  function sample(k){
    const stop=previewId===k;stopPreview();
    if(!stop){
-     const a=new Audio('game/audio/'+k+'.mp3');
+     const a=new Audio('game/audio/puzzles/'+k+'.mp3');
      preview=a;previewId=k;
      a.onended=a.onerror=()=>{if(preview===a){stopPreview();sync()}};
      sync();a.play().catch(()=>a.onerror?.());
@@ -132,7 +162,7 @@ const soundscape=(()=>{
    stopPreview();
    const reset=order!==mode||songs.join()!==playlist.join();
    playlist=songs;mode=order;breaks=gaps;
-   put(pref('playlist'),JSON.stringify({songs,mode,breaks}));
+   put(pref('playlist'),JSON.stringify({songs,mode,breaks,edition:2}));
    if(!breaks)waiting=0;
    if(reset||mode==='repeat'&&repeat!==desk){
      past=[];future=[];remaining=[];recent=[];
@@ -282,22 +312,32 @@ const soundscape=(()=>{
  const roomSounds={hall:'hall',garden:'garden',natural:'woodhall',marine:'harbor',archive:'rain',store:'rafters'};
  const isLoop=k=>Object.values(roomSounds).includes(k);
  const environmentLevel={harbor:.62,rain:.7};
+ let crossfade=null;
  function fade(k,target,instant){
+   target*=trim(k);
    let r=tracks[k];
    if(!r&&!target)return;
    if(!r){
      // Only the title and six museum scores have alternate recordings.
      const alternate=k==='theme'||Object.values(roomScores).includes(k);
      const original='game/audio/'+k+'.mp3';
-     const el=new Audio(alternate?'game/audio/whitmore/'+k+'.mp3':original);
+     const puzzle=allTracks.includes(k);
+     const el=new Audio(puzzle?'game/audio/puzzles/'+k+'.mp3':alternate?'game/audio/whitmore/'+k+'.mp3':original);
      el.volume=0;el.loop=isLoop(k);
      r=tracks[k]={el,job:null,goal:0,rest:0};
-     if(alternate)el.addEventListener('error',()=>{
+     if(alternate||puzzle&&k!=='lamp'&&k!=='autumn')el.addEventListener('error',()=>{
        el.src=original;
        if(r.goal>0)el.play().catch(blocked);
      },{once:true});
      if(allTracks.includes(k))el.ontimeupdate=()=>{
-       if(k===desk&&!el.paused&&zone==='puzzle'&&Date.now()-lastSave>7000)bookmark();
+       if(k!==desk||el.paused||lab||zone!=='puzzle'||!r.goal)return;
+       if(Date.now()-lastSave>7000)bookmark();
+       const left=el.duration-el.currentTime;
+       if(!breaks&&mode!=='repeat'&&playlist.length>1&&left>0.35&&left<=6&&!el.seeking){
+         crossfade={from:k,ms:left*1000};
+         nextTrack();
+         crossfade=null;
+       }
      };
      el.addEventListener('play',blocked);el.addEventListener('pause',blocked);
      el.onended=()=>{
@@ -329,10 +369,12 @@ const soundscape=(()=>{
    }
    const initial=el.volume,start=performance.now();
    const quick=zone==='film'||!!storePhrase||(allTracks.includes(k)&&(!options.music||zone==='puzzle'&&k!==desk));
-   const ms=instant?0:lab?160:quick?390:target?1900:1400;
+   const blending=crossfade&&(k===desk||k===crossfade.from);
+   const ms=instant?0:blending?crossfade.ms:lab?160:quick?390:target?1900:1400;
    const tick=()=>{
      const progress=ms?Math.min(1,(performance.now()-start)/ms):1;
-     el.volume=Math.max(0,Math.min(1,initial+(target-initial)*progress));
+     const mix=blending?(target?Math.sin(progress*Math.PI/2):1-Math.cos(progress*Math.PI/2)):progress;
+     el.volume=Math.max(0,Math.min(1,initial+(target-initial)*mix));
      if(progress===1){
        clearInterval(r.job);
        if(!target)el.pause();
@@ -346,7 +388,7 @@ const soundscape=(()=>{
    const silent=!!preview||muted||sleeping||showing||window.frameElement?.hidden;
    const base=silent?0:level/100;
    const puzzleGain=Math.min(1,amount('music')*puzzleVolume/defaults.music);
-   if(preview)preview.volume=muted||sleeping?0:level/100*puzzleGain;
+   if(preview)preview.volume=muted||sleeping?0:level/100*puzzleGain*trim(previewId);
    const reading=!!document.querySelector('#wall[open],#storeNotice[open]');
    const score=base*amount('music')*(reading?.20:1);
    const ambient=base*amount('room')*(reading?.48:1);
@@ -465,7 +507,7 @@ const soundscape=(()=>{
    tide:'The Turning Tide',ink:'Letters Kept',boxes:'Forgotten Treasures',
    hall:'Grand Hall · Room tone',garden:'Conservatory · Fountain',woodhall:'Natural History · Room tone',
    harbor:'Maritime · Harbor',rain:'Archives · Rain',rafters:'Storeroom · Rafters',
-   dust:'Dust in the Afternoon Light',glass:'Under Glass',quay:'Along the Quay',
+   dust:'Dust in the Afternoon Light',glass:musicLibrary.glass[0],quay:musicLibrary.quay[0],
    vellum:'The Reading Room',theme:'Whitmore at Dusk',mix:'Puzzle music with fountain'
  };
  function labStatus(){
@@ -496,5 +538,5 @@ const soundscape=(()=>{
    $('silence').onclick=()=>{selected='';for(const v of voices)v.source.stop();sync();labStatus()};
    labStatus();
  }
- return {musicLibrary,init,screen,enter,group,updateVolume,strokeCue,action,committed,filmCue,filmMusic,filmTail,prepareStore,storeCue,prepareHall,hallSound,startShow,mixer,listeningRoom,sync};
+ return {musicLibrary,library:()=>({lengths,playlist:playlist.slice(),trim}),init,screen,enter,group,updateVolume,strokeCue,action,committed,filmCue,filmMusic,filmTail,prepareStore,storeCue,prepareHall,hallSound,startShow,mixer,listeningRoom,sync};
 })();

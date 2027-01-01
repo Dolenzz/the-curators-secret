@@ -89,7 +89,7 @@ function puzzleMusicControls(api){
     '<div class="musicOptions"><label>Playback<select id="playOrder">'+
     Object.entries(api.modes).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>'+
     '<label id="repeatChoice" hidden>Repeat<select id="repeatPiece"></select></label>'+
-    '<label><input type="checkbox" id="quietGaps">Quiet breaks between tracks</label></div>'+
+    '<label><input type="checkbox" id="quietGaps">Quiet breaks instead of crossfades</label></div>'+
     '<div class="listTools"><button id="allMusic">Select all</button><button id="clearMusic">Clear all</button>'+
     '<button id="resetMusic">Restore defaults</button><span id="selectionCount" aria-live="polite"></span></div>'+
     '<div class="trackShelf">'+keys.map(k=>'<div class="trackRow"><label><input type="checkbox" id="pick-'+k+'" '+(s.playlist.includes(k)?'checked':'')+'>'+
@@ -106,7 +106,7 @@ function puzzleMusicControls(api){
    function checkAll(enabled){for(const k of keys)$('pick-'+k).checked=enabled;draft()}
    $('allMusic').onclick=()=>checkAll(true);
    $('clearMusic').onclick=()=>checkAll(false);
-   $('resetMusic').onclick=()=>{$('playOrder').value='shuffle';$('quietGaps').checked=true;checkAll(true)};
+   $('resetMusic').onclick=()=>{$('playOrder').value='shuffle';$('quietGaps').checked=false;checkAll(true)};
    $('saveMusic').onclick=()=>{
      const songs=chosen();
      if(!songs.length)return;
