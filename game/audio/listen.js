@@ -70,10 +70,10 @@ function setupListeningRoom(){
  if(!(opt.volume>=0&&opt.volume<=100))opt.volume=32;
  const save=()=>put(pref,JSON.stringify(opt));
  const {lengths,trim}=soundscape.library(),puzzles=Object.keys(lengths);
- const themes={theme:['Whitmore at Dusk',165,'Main title'],reprise:['The Lamp in the Window',107,'Grand Hall'],canopy:['Beneath the Glass',110,'Butterfly Conservatory'],strata:['A World Before Us',120,'Natural History'],tide:['The Turning Tide',122,'Maritime Hall'],ink:['Letters Kept',137,'The Archives'],boxes:['Forgotten Treasures',105,'The Storeroom'],windows:['The Windows of Wrenwater',70,'Exhibition']};
+ const themes={theme:['Whitmore at Dusk',165,'Main title'],reprise:['The Lamp in the Window',107,'Grand Hall'],canopy:['Beneath the Glass',110,'Butterfly Conservatory'],strata:['A World Before Us',120,'Natural History'],tide:['The Turning Tide',122,'Maritime Hall'],ink:['Letters Kept',137,'The Archives'],boxes:['Forgotten Treasures',105,'The Storeroom'],windows:['The Windows of Wrenwater',68,'Exhibition']};
  const museum=Object.keys(themes),all=['theme',...puzzles,...museum.slice(1)];
  const meta=k=>themes[k]||[soundscape.musicLibrary[k][0],lengths[k],'Puzzle soundtrack'];
- const src=k=>k==='windows'?'game/exhibition/windows.mp3':'game/audio/'+(themes[k]?'whitmore/':'puzzles/')+k+'.mp3';
+ const src=k=>'game/audio/'+(themes[k]?'whitmore/':'puzzles/')+k+'.mp3';
  const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
  const pick=list=>list[Math.floor(Math.random()*list.length)];
  const pressed=(id,on)=>el(id).setAttribute('aria-pressed',on);

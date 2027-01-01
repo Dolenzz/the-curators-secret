@@ -28,7 +28,7 @@ function showCredits(ending=false,quiet=false){
      <dt>Artwork</dt>
      <dd>Art direction by Tom Maddox<small>Created with OpenAI image generation</small></dd>
      <dt>Original soundtrack</dt>
-     <dd>Music direction by Tom Maddox<small>Room and puzzle music created with Suno<br>Exhibition score created with OpenAI Sound</small></dd>
+     <dd>Music direction by Tom Maddox<small>All 26 tracks created with Suno</small></dd>
     </dl>
     <div class="creditLine"></div>
     <p>Thank you for restoring the Whitmore Museum.</p>

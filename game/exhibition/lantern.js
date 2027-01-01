@@ -70,7 +70,7 @@ const exhibition = (() => {
     <button id="skip" hidden aria-keyshortcuts="Escape">Skip</button>
   </div>
   <div class="reader" role="status"></div>
-  <audio id="score" src="game/exhibition/windows.mp3" preload="auto"></audio>
+  <audio id="score" src="game/exhibition/windows.mp3?v=wren1" preload="auto"></audio>
 </main>
 `;
   root.prepend(style);
