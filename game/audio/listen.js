@@ -37,9 +37,18 @@ function setupListeningRoom(){
   <aside hidden>
     <div class="lr-head"><h2></h2>${button('close','Close panel')}</div>
     <div id="lr-library">
-     <select aria-label="Music collection" id="lr-group"><option value="all">Complete soundtrack</option><option value="puzzles">Puzzle soundtrack</option><option value="museum">Museum themes</option><option value="mine">My puzzle playlist</option><option value="custom">Selected tracks</option></select>
-     <div id="lr-count"></div><div id="lr-songs"></div>
-     <footer hidden><button id="lr-clear">Clear all</button><button id="lr-apply">Play selection</button></footer>
+     <select aria-label="Music collection" id="lr-group" aria-describedby="lr-note">
+      <option value="all">Complete Soundtrack</option><option value="museum">Museum Themes</option>
+      <option value="puzzles">Puzzle Soundtrack</option><option value="mine">Gameplay Playlist</option><option value="custom">My Playlist</option>
+     </select>
+     <p id="lr-note" hidden></p>
+     <div class="lr-summary">
+      <div id="lr-count" role="status"></div>
+      <button id="lr-edit" hidden>Edit Playlist</button>
+      <div id="lr-bulk" hidden><button id="lr-all">Select All</button><button id="lr-clear">Clear All</button></div>
+     </div>
+     <div id="lr-songs"></div>
+     <footer hidden><button id="lr-cancel">Cancel</button><button id="lr-apply">Save &amp; Play</button></footer>
     </div>
     <div id="lr-images">
      <div class="lr-images-nav"><button id="lr-hold"></button><button id="lr-advance">Next image ›</button></div>
@@ -74,7 +83,7 @@ function setupListeningRoom(){
  el('group').value=opt.group;
  if(!el('group').value||opt.group==='custom'&&!opt.custom.length)opt.group='all';
  const group=id=>({all,puzzles,museum,mine:soundscape.library().playlist,custom:opt.custom})[id];
- let queue=[],bag=[],past=[],forward=[],draft=[],current='',playing=false,active,tail,transition,priorVolume=32;
+ let queue=[],bag=[],past=[],forward=[],draft=null,current='',playing=false,active,tail,transition,priorVolume=32;
  let hideTimer,toastTimer,ownsFull=false;
  function dispose(a){if(!a)return;a.onended=a.ontimeupdate=a.onloadedmetadata=a.onerror=null;a.pause();a.removeAttribute('src');a.load()}
  function finishFade(){clearInterval(transition);dispose(tail);tail=null}
@@ -150,18 +159,26 @@ function setupListeningRoom(){
    bag=queue.filter(x=>x!==k);start(k);
  }
  function count(){
-   const custom=el('group').value==='custom',arr=custom?draft:group(el('group').value);
-   el('count').textContent=arr.length+(arr.length===1?' track':' tracks')+'  ·  '+time(arr.reduce((s,k)=>s+meta(k)[1],0))+(custom?'  ·  Listening Room only':'');
+   const arr=draft??group(el('group').value);
+   el('count').textContent=arr.length+(arr.length===1?' track':' tracks')+'  ·  '+time(arr.reduce((s,k)=>s+meta(k)[1],0));
    el('apply').disabled=!arr.length;
  }
- function list(){
+ function list(editing=false){
    const id=el('group').value,custom=id==='custom';
-   draft=opt.custom.slice();count();el('songs').replaceChildren();panel.querySelector('footer').hidden=!custom;
-   for(const k of custom?all:group(id)){
-     const [title,duration,kind]=meta(k),row=document.createElement(custom?'label':'button');
+   draft=editing?opt.custom.slice():null;
+   el('edit').hidden=!custom||editing;
+   el('bulk').hidden=panel.querySelector('footer').hidden=!editing;
+   const note=el('note');
+   note.textContent=id==='mine'?'Change your puzzle music in Settings → Audio settings → Puzzle playlist.':
+     editing?'Choose tracks for the Listening Room. Your gameplay music stays the same.':
+     custom?(opt.custom.length?'This playlist plays only in the Listening Room.':'Use Edit Playlist to choose from all 26 tracks. Your current music will keep playing until you save.'):'';
+   note.hidden=!note.textContent;
+   count();el('songs').replaceChildren();
+   for(const k of editing?all:group(id)){
+     const [title,duration,kind]=meta(k),row=document.createElement(editing?'label':'button');
      row.dataset.song=k;
      row.innerHTML='<span>'+title+'<em>'+kind+'</em></span><time>'+time(duration)+'</time>';
-     if(custom){
+     if(editing){
        const box=document.createElement('input');box.type='checkbox';box.checked=draft.includes(k);row.prepend(box);
        box.onchange=()=>{draft=all.filter(key=>key===k?box.checked:draft.includes(key));count()};
      }else row.onclick=()=>{changeGroup(id,k);closePanel()};
@@ -169,9 +186,21 @@ function setupListeningRoom(){
    }
    status();el('songs').scrollTop=0;
  }
- el('group').onchange=()=>{const id=el('group').value;if(id!=='custom'&&id!==opt.group)changeGroup(id);list()};
- el('clear').onclick=()=>{draft=[];for(const c of el('songs').querySelectorAll('input'))c.checked=false;count()};
- el('apply').onclick=()=>{opt.custom=draft.slice();changeGroup('custom');closePanel()};
+ el('group').onchange=()=>{
+   const id=el('group').value;
+   if(id!==opt.group&&group(id).length)changeGroup(id);
+   list();
+ };
+ el('edit').onclick=()=>{list(true);el('all').focus()};
+ el('cancel').onclick=()=>{list();el('edit').focus()};
+ function selectAll(checked){
+   draft=checked?all.slice():[];
+   for(const c of el('songs').querySelectorAll('input'))c.checked=checked;
+   count();
+ }
+ el('all').onclick=()=>selectAll(true);
+ el('clear').onclick=()=>selectAll(false);
+ el('apply').onclick=()=>{opt.custom=draft;changeGroup('custom');closePanel()};
  el('play').onclick=toggle;el('next').onclick=()=>move(1);el('prev').onclick=()=>move(-1);
  el('shuffle').onclick=()=>{opt.shuffle=!opt.shuffle;bag=queue.filter(k=>k!==current);forward=[];status();save()};
  el('repeat').onclick=()=>{opt.repeat=!opt.repeat;status();save()};
@@ -245,7 +274,7 @@ function setupListeningRoom(){
  }
  let trigger;
  function closePanel(){
-   panel.hidden=true;trigger?.focus({preventScroll:true});wake();
+   draft=null;panel.hidden=true;trigger?.focus({preventScroll:true});wake();
  }
  function openPanel(music){
    trigger=el(music?'list':'gallery');
@@ -263,7 +292,7 @@ function setupListeningRoom(){
    if(!dlg.open)return;
    playing=false;request++;finishFade();dispose(active);active=null;
    clearTimeout(slideTimer);clearTimeout(hideTimer);clearTimeout(toastTimer);
-   panel.hidden=true;art.replaceChildren();el('songs').replaceChildren();
+   draft=null;panel.hidden=true;art.replaceChildren();el('songs').replaceChildren();
    if(ownsFull&&document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
    ownsFull=false;dlg.close();soundscape.startShow(false);entry.focus({preventScroll:true});
  }

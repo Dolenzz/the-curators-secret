@@ -40,7 +40,7 @@
 .lr-info{min-width:0;text-align:center}
 #listening #lr-title{margin:3px auto 8px;text-wrap:balance}
 .lr-transport,.lr-range,.lr-tools,.lr-head,.lr-images-nav,#lr-library footer{display:flex;align-items:center;gap:6px}
-#listening #lr-play,#listening #lr-apply,#lr-warning form button:first-child{background:linear-gradient(115deg,#ffe6a8,#dfaf61);color:#1f3129;border:1px solid #ffdfa0;box-shadow:0 3px 12px #0004}
+#listening #lr-play,#listening #lr-edit,#listening #lr-apply,#lr-warning form button:first-child{background:linear-gradient(115deg,#ffe6a8,#dfaf61);color:#1f3129;border:1px solid #ffdfa0;box-shadow:0 3px 12px #0004}
 #listening #lr-play{border-radius:50%;width:54px;height:54px;margin:0 4px}
 #lr-prev svg{transform:rotate(180deg)}
 #listening time{font:14px "Segoe UI";font-variant-numeric:tabular-nums;color:#f6d89f}
@@ -61,8 +61,15 @@
 .lr-head{padding-bottom:10px;border-bottom:1px solid var(--hair);margin-bottom:16px}
 #lr-library{display:flex;flex-direction:column;min-height:0}
 #listening select{background:#062523;border:1px solid var(--hair);padding:7px 9px;min-height:42px}
-#lr-count{font-size:12px;letter-spacing:1px;padding:13px 0}
-#lr-songs{overflow:auto;scrollbar-color:#c8a567 #041e1f;scrollbar-width:thin}
+#lr-note{margin:10px 0 0;color:#e2d8ba;font:15px/1.4 "Segoe UI"}
+.lr-summary,#lr-bulk{display:flex;align-items:center;gap:6px}
+.lr-summary{flex-wrap:wrap;justify-content:space-between;padding:8px 0;flex:none}
+#lr-count{font-size:12px;letter-spacing:1px;padding:5px 0}
+#listening #lr-edit{padding-inline:14px}
+#lr-bulk button{border-color:var(--hair);font-size:15px}
+#listening #lr-apply:disabled{opacity:.5;cursor:default}
+#lr-library footer{flex:none}
+#lr-songs{min-height:60px;overflow:auto;scrollbar-color:#c8a567 #041e1f;scrollbar-width:thin}
 #listening [data-song]{display:flex;gap:12px;align-items:center;padding:10px 12px;line-height:1.25;text-align:left;width:100%;cursor:pointer;border:0;border-radius:0;border-bottom:1px solid #ffd28223}
 #listening [data-song] span{flex:1;font:18px Georgia}
 #listening [data-song] em{display:block;color:#c6d9d1;font:13px "Segoe UI";margin-top:3px}
