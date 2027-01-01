@@ -185,7 +185,7 @@ function setupListeningRoom(){
    ...pictures('borrowed','owl orrery foxglass shipbell schoolroad bluedoor kitchen'),
    ...pictures('exhibition','green store mill wash bridge fishing orchard street lights')];
  const extra=[...pictures('borrowed','station delivery handback chair gate window bell chart'),2,3,7,25,49,78,103];
- let imageBag=[],visible,slideTimer,retire,held=false,request=0;
+ let imageBag=[],visible,slideTimer,held=false,request=0;
  function schedule(){
    clearTimeout(slideTimer);
    if(!held&&dlg.open)slideTimer=setTimeout(()=>slide(),opt.speed*1000);
@@ -206,14 +206,17 @@ function setupListeningRoom(){
      frame.style.backgroundImage='url("'+id+'")';frame.append(img);
    }
    if(ticket!==request||!dlg.open)return;
-   const old=art.lastElementChild;clearTimeout(retire);
-   if(old)art.replaceChildren(old);
+   const old=art.lastElementChild;
+   // Keep the outgoing frame attached so its camera animation runs through the dissolve.
    visible=id;art.append(frame);
    frame.style.setProperty('--travel',(opt.speed+7)+'s');
    frame.style.setProperty('--origin',pick(['34% 45%','65% 55%','50% 40%']));
    if(old){
-     frame.animate([{opacity:0},{opacity:1}],{duration:opt.motion?5000:550,easing:'ease-in-out'});
-     retire=setTimeout(()=>old.remove(),5100);
+     const dissolve=frame.animate([{opacity:0},{opacity:1}],{duration:opt.motion?5000:550,easing:'ease-in-out'});
+     dissolve.onfinish=()=>{
+       // Rapid advances can leave more than one layer behind this now-opaque frame.
+       while(frame.previousElementSibling)frame.previousElementSibling.remove();
+     };
    }
    schedule();
  }
@@ -265,7 +268,7 @@ function setupListeningRoom(){
  function exit(){
    if(!dlg.open)return;
    playing=false;request++;finishFade();dispose(active);active=null;
-   clearTimeout(retire);clearTimeout(slideTimer);clearTimeout(hideTimer);clearTimeout(toastTimer);
+   clearTimeout(slideTimer);clearTimeout(hideTimer);clearTimeout(toastTimer);
    panel.hidden=true;art.replaceChildren();el('songs').replaceChildren();
    if(ownsFull&&document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
    ownsFull=false;dlg.close();soundscape.startShow(false);entry.focus({preventScroll:true});
