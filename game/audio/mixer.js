@@ -65,7 +65,7 @@ const soundscape=(()=>{
     "Whitmore in Autumn"
   ]
 };
- const lengths={"margin": 167, "cove": 179, "linden": 194, "thread": 215, "pages": 213, "watercolor": 230, "postmark": 195, "pendulum": 218, "linen": 224, "brassleaf": 130, "nightdesk": 218, "paperkite": 106, "dust": 229, "glass": 192, "quay": 188, "vellum": 194, "lamp": 187, "autumn": 223};
+ const lengths={"margin": 167, "cove": 179, "linden": 194, "thread": 215, "pages": 213, "watercolor": 230, "postmark": 195, "pendulum": 217, "linen": 224, "brassleaf": 130, "nightdesk": 218, "paperkite": 106, "dust": 229, "glass": 192, "quay": 188, "vellum": 194, "lamp": 187, "autumn": 223};
  const allTracks=Object.keys(lengths);
  const modes={shuffle:'Shuffle',order:'In order',repeat:'Repeat one'};
  let playlist=allTracks.slice(),mode='shuffle',breaks=false;
@@ -312,6 +312,7 @@ const soundscape=(()=>{
  const roomSounds={hall:'hall',garden:'garden',natural:'woodhall',marine:'harbor',archive:'rain',store:'rafters'};
  const isLoop=k=>Object.values(roomSounds).includes(k);
  const environmentLevel={harbor:.62,rain:.7};
+ const overlapSeconds=1.5;
  let crossfade=null;
  function fade(k,target,instant){
    target*=trim(k);
@@ -333,7 +334,7 @@ const soundscape=(()=>{
        if(k!==desk||el.paused||lab||zone!=='puzzle'||!r.goal)return;
        if(Date.now()-lastSave>7000)bookmark();
        const left=el.duration-el.currentTime;
-       if(!breaks&&mode!=='repeat'&&playlist.length>1&&left>0.35&&left<=6&&!el.seeking){
+       if(!breaks&&mode!=='repeat'&&playlist.length>1&&left>0.35&&left<=overlapSeconds&&!el.seeking){
          crossfade={from:k,ms:left*1000};
          nextTrack();
          crossfade=null;
@@ -538,5 +539,5 @@ const soundscape=(()=>{
    $('silence').onclick=()=>{selected='';for(const v of voices)v.source.stop();sync();labStatus()};
    labStatus();
  }
- return {musicLibrary,library:()=>({lengths,playlist:playlist.slice(),trim}),init,screen,enter,group,updateVolume,strokeCue,action,committed,filmCue,filmMusic,filmTail,prepareStore,storeCue,prepareHall,hallSound,startShow,mixer,listeningRoom,sync};
+ return {musicLibrary,overlapSeconds,library:()=>({lengths,playlist:playlist.slice(),trim}),init,screen,enter,group,updateVolume,strokeCue,action,committed,filmCue,filmMusic,filmTail,prepareStore,storeCue,prepareHall,hallSound,startShow,mixer,listeningRoom,sync};
 })();

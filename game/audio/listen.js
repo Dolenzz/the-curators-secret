@@ -84,13 +84,13 @@ function setupListeningRoom(){
  if(!el('group').value||opt.group==='custom'&&!opt.custom.length)opt.group='all';
  const group=id=>({all,puzzles,museum,mine:soundscape.library().playlist,custom:opt.custom})[id];
  let queue=[],bag=[],past=[],forward=[],draft=null,current='',playing=false,active,tail,transition,priorVolume=32;
- let hideTimer,toastTimer,ownsFull=false;
+ let fadeSeconds,hideTimer,toastTimer,ownsFull=false;
  function dispose(a){if(!a)return;a.onended=a.ontimeupdate=a.onloadedmetadata=a.onerror=null;a.pause();a.removeAttribute('src');a.load()}
  function finishFade(){clearInterval(transition);dispose(tail);tail=null}
  function levels(){
    let fraction=1;
    if(tail){
-     fraction=Math.min(1,active.currentTime/6);
+     fraction=Math.min(1,Math.max(0,1-(tail.duration-tail.currentTime)/fadeSeconds));
      tail.volume=opt.volume/100*trim(tail.dataset.track)*Math.cos(fraction*Math.PI/2);
      if(fraction>=1||tail.ended){finishFade();fraction=1}
    }
@@ -119,7 +119,11 @@ function setupListeningRoom(){
  }
  function start(k,blend=false){
    finishFade();
-   if(blend)tail=active;else dispose(active);
+   if(blend){
+     tail=active;
+     // Match the remaining music even when the browser fires timeupdate late.
+     fadeSeconds=Math.max(.01,tail.duration-tail.currentTime);
+   }else dispose(active);
    current=k;
    const a=active=new Audio(src(k));a.dataset.track=k;
    const [title,length,kind]=meta(k);
@@ -129,7 +133,7 @@ function setupListeningRoom(){
    a.ontimeupdate=()=>{
      if(a!==active)return;
      el('elapsed').textContent=time(a.currentTime);el('seek').value=a.currentTime;
-     if(playing&&!a.seeking&&!opt.repeat&&queue.length>1&&!tail&&a.duration-a.currentTime<=6&&a.duration-a.currentTime>.4)move(1,true);
+     if(playing&&!a.seeking&&!opt.repeat&&queue.length>1&&!tail&&a.duration-a.currentTime<=soundscape.overlapSeconds&&a.duration-a.currentTime>.4)move(1,true);
    };
    a.onended=()=>{if(active===a&&playing){if(opt.repeat||queue.length===1){a.currentTime=0;run(a)}else move(1)}};
    a.onerror=()=>{if(a!==active)return;playing=false;finishFade();status();el('kind').textContent='Unavailable · Retry or skip';wake()};
