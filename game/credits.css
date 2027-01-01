@@ -1,0 +1,56 @@
+/* The title links share the same baseline in every save state. */
+#stage.outside #betaInfo{display:block;position:absolute;right:40px;bottom:28px;color:var(--cream);font:21px "Segoe UI";padding:9px 15px;background:#041e21dc;border-left:2px solid var(--brass);text-shadow:0 1px 3px #000}
+#betaInfo{display:none}
+#stage #home .titleExtras #learn{margin-inline:0}
+#home .titleExtras{gap:13px;white-space:nowrap}
+#home .titleExtras:after{content:"";order:3;height:26px;border-right:1px solid #ceaa6388}
+#home #creditsEntry{order:4;display:flex;align-items:center;gap:9px;width:auto;margin:0;padding:9px 6px;border:0;box-shadow:none;background:none;font:25px "Segoe UI";color:#ffdf99}
+#home #creditsEntry svg{width:28px;height:28px}
+#home #creditsEntry:hover{text-decoration:underline;text-underline-offset:7px}
+#credits{
+ position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:none;margin:0;
+ text-align:center;color:var(--cream);background:linear-gradient(#01191942,#02191788),center/cover url(../Concepts/01/art/restored.png),#061d1b;
+ overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--brass) var(--ink)
+}
+#credits::backdrop{background:#071816}
+.creditsStage{display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;min-height:100%;padding:clamp(12px,2.8vh,42px) 12px;gap:clamp(10px,2.1vh,26px);font:clamp(15px,min(2.42vh,3.8vw),24px)/1.25 Georgia,serif}
+#credits section{width:min(31em,100%);flex:none;padding:1.1em 1.6em 1.4em;background:radial-gradient(ellipse at 50% 0,#19504af5,#072b29fb 62%,#061f20fc);border:2px solid #f4ca7d;border-radius:9px;box-shadow:var(--etch),0 15px 65px #0009;text-shadow:0 2px 3px #001b18}
+#credits h2{font:normal 2.05em/1.16 Georgia;color:#ffdfa1;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+.creditRole,#credits dt{font:600 .71em/1.35 "Segoe UI",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#eec382}
+#credits strong{font:normal 1.6em Georgia}
+#credits dl,#credits dd,#credits p{margin:0}
+#credits dd{margin-top:.14em;font-size:1.08em}
+#credits dt:not(:first-child){margin-top:1.02em}
+#credits small{display:block;letter-spacing:normal;font:normal .78em/1.4 "Segoe UI",sans-serif;color:#d3e1d6;margin:.12em auto 0}
+#credits p{font-style:italic;color:#ffe5b3;text-wrap:balance}
+.creditRule{display:flex;gap:.6em;align-items:center;justify-content:center;color:var(--brass);margin:0 auto .32em}
+.creditLine,.creditRule:before,.creditRule:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#e0b674bb,transparent);width:78%;margin:.94em auto}
+.creditRule:before,.creditRule:after{width:25%;margin:0}
+#credits #dedication{width:min(35em,100%);padding:2.3em 1em}
+#dedication .creditRole{font-size:.9em}
+#credits #dedication p{font-size:1.4em;margin-top:1.4em;line-height:1.35}
+.creditActions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+#credits button{font:1em Georgia;min-height:42px;width:auto;min-width:7em;margin:0;padding:.56em 1.25em;color:var(--cream);background:var(--enamel);border:1px solid #ffd68b;box-shadow:var(--etch)}
+#credits #creditExit{color:var(--ink);background:var(--foil);box-shadow:var(--bevel)}
+@media(prefers-reduced-motion:no-preference){
+ #credits[open],#credits section:not([hidden]){animation:creditAppear .85s ease-out both}
+}
+@keyframes creditAppear{from{opacity:0}to{opacity:1}}
+@media(max-height:650px),(max-width:540px){
+ .creditsStage{padding-block:10px;gap:9px}
+ #credits section{padding:.85em .6em}
+ #credits dt:not(:first-child){margin-top:.72em}
+ #credits h2{font-size:1.8em}
+ .creditLine{margin:.65em auto}
+}
+
+@media(max-height:555px) and (min-width:700px){
+ #credits #creditPlaque{width:min(47em,96%);padding:1em}
+ #creditPlaque .creditRule{display:none}
+ #credits dl{display:grid;grid-template-columns:42% 1fr;align-items:center;text-align:left;gap:.6em 1.1em}
+ #credits dt,#credits dt:not(:first-child){margin:0;text-align:right}
+ #credits dd{margin:0;font-size:1em}
+ #credits small{font-size:.86em}
+ #credits h2{margin-bottom:.2em}
+ #credits .creditLine{margin:.54em auto}
+}

@@ -1088,7 +1088,7 @@ const borrowed=(()=>{
      }
      if(canAdvance)return show(i+1);
      if(newPage){
-       if(i===order.length)returnToHall=exhibition.watch;
+       if(i===order.length)returnToHall=()=>exhibition.watch(true);
        else returnToHall=roomFor(i)!==roomFor(i+1)?()=>finishChapter(i):()=>display(upcoming());
      }
      leave();

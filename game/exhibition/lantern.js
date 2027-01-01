@@ -17,9 +17,12 @@ const exhibition = (() => {
    [56.24, "borrowed/kitchen", "Four golden panes, a blue jug, and two plates on the kitchen table."]
  ];
  const complete = data => data.mode===borrowed.mode && data.readThrough===borrowed.order.length;
- function watch() {
+ function watch(storyEnding=false) {
    stopBed();soundscape.startShow(true);
-   open({onClose:titleScreen, muted, volume:level/100});
+   open({muted, volume:level/100, onClose:(completed,quiet)=>{
+     if(storyEnding===true&&completed)return showCredits(true,quiet);
+     titleScreen();soundscape.startShow(false);
+   }});
  }
  function open({onClose, muted=false, volume=1}={}) {
   if(document.getElementById('screening')) return;
@@ -158,7 +161,7 @@ const exhibition = (() => {
     cancelAnimationFrame(frame);
     tick();
   }
-  function close() {
+  function close(completed=false) {
     active=false;
     clearTimeout(idle);
     cancelAnimationFrame(frame);
@@ -168,11 +171,11 @@ const exhibition = (() => {
     score.removeAttribute('src');
     score.load();
     dialog.close();dialog.remove();
-    soundscape.startShow(false);onClose();
+    onClose(completed===true,score.muted);
   }
-  function finish() {
+  function finish(completed=false) {
     if (!active) return;
-    if (onClose) return close();
+    if (onClose) return close(completed);
     active=false;
     score.pause();score.currentTime=0;
     cancelAnimationFrame(frame);
@@ -224,7 +227,7 @@ const exhibition = (() => {
     get('action').textContent=onClose?'Return to title':'Reload';
     root.querySelector('.note').textContent='The exhibition couldn’t load. Check the game files.';
     begin.disabled=false;
-    begin.onclick=onClose?close:()=>location.reload();
+    begin.onclick=onClose?()=>close():()=>location.reload();
     begin.focus();
   }
   function start() {
@@ -239,11 +242,11 @@ const exhibition = (() => {
   }
   begin.onclick=start;
   score.onplay=score.onpause=transport;
-  score.onended=finish;
+  score.onended=()=>finish(true);
   score.onseeked=()=>{if(active)draw(score.currentTime)};
   score.onerror=failed;
   pause.onclick=toggle;
-  skip.onclick=finish;
+  skip.onclick=()=>finish();
   get('sound').onclick=mute;
   get('full').hidden=!document.fullscreenEnabled;
   get('full').onclick=fullscreen;
