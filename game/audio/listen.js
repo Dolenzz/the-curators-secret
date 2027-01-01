@@ -47,11 +47,11 @@ function setupListeningRoom(){
      <label>Gentle camera movement<input type="checkbox" id="lr-motion"></label>
      <label>Show titles on track change<input type="checkbox" id="lr-titles"></label>
      <label>Avoid spoilers<input type="checkbox" id="lr-safe"></label>
-     <p>Hide story clues and completed puzzle pictures. The twelve paintings are shown without story captions.</p>
+     <p>Hide journal images that reveal story clues. The twelve paintings are shown without story captions.</p>
     </div>
   </aside>
   <dialog id="lr-warning" aria-labelledby="lr-question"><h2 id="lr-question">Include all artwork?</h2>
-   <p>Some images reveal discoveries from the story and solutions to puzzles you may not have played.</p>
+   <p>Some journal images reveal important clues about Edmund’s disappearance.</p>
    <form method="dialog"><button value="safe" autofocus>Keep spoilers hidden</button><button value="all">Show all artwork</button></form></dialog>`;
  const el=id=>$('lr-'+id),panel=dlg.querySelector('aside'),art=dlg.querySelector('.lr-art');
  const opt={volume:32,shuffle:false,repeat:false,group:'all',custom:[],speed:32,motion:!reduced.matches,titles:true,safe:true};
@@ -184,7 +184,7 @@ function setupListeningRoom(){
  const safe=[exterior,'Concepts/01/art/restored.png','game/glass/full.png',...pictures('wings','natural marine archive storeroom'),
    ...pictures('borrowed','owl orrery foxglass shipbell schoolroad bluedoor kitchen'),
    ...pictures('exhibition','green store mill wash bridge fishing orchard street lights')];
- const extra=[...pictures('borrowed','station delivery handback chair gate window bell chart'),2,3,7,25,49,78,103];
+ const extra=pictures('borrowed','station delivery handback chair gate window bell chart');
  let imageBag=[],visible,slideTimer,held=false,request=0;
  function schedule(){
    clearTimeout(slideTimer);
@@ -196,16 +196,10 @@ function setupListeningRoom(){
    const id=force??pick(imageBag.filter(k=>k!==visible));
    imageBag=imageBag.filter(k=>k!==id);
    const frame=document.createElement('div');
-   if(typeof id==='number'){
-     const tile=document.createElement('canvas');paintExhibit(id,exhibits[id].image,tile);
-     frame.className='lr-tile';frame.append(tile);
-   }else{
-     const img=new Image();img.alt='';img.src=id;
-     try{await img.decode()}catch{if(ticket===request&&dlg.open)schedule();return}
-     if(ticket!==request||!dlg.open)return;
-     frame.style.backgroundImage='url("'+id+'")';frame.append(img);
-   }
+   const img=new Image();img.alt='';img.src=id;
+   try{await img.decode()}catch{if(ticket===request&&dlg.open)schedule();return}
    if(ticket!==request||!dlg.open)return;
+   frame.style.backgroundImage='url("'+id+'")';frame.append(img);
    const old=art.lastElementChild;
    // Keep the outgoing frame attached so its camera animation runs through the dissolve.
    visible=id;art.append(frame);

@@ -18,8 +18,6 @@
 .lr-art:not(.still) img{animation:lrDrift var(--travel) ease-in-out both}
 .lr-art.held img{animation-play-state:paused}
 @keyframes lrDrift{from{transform:scale(1)}to{transform:scale(1.067)}}
-.lr-art .lr-tile{display:grid;place-items:center;background:radial-gradient(ellipse,#5b5b3b,#173a30 52%,#071919)}
-.lr-tile canvas{position:relative;image-rendering:pixelated;background:#fae9c2;padding:5vmin;width:61vmin;height:61vmin;border:1.3vmin ridge #c39851;box-shadow:0 24px 48px #000a,inset 0 0 18px #b9894c}
 #listening button,#listening select{
  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--ivory);font:inherit;
  width:auto;min-height:40px;background:none;box-shadow:none;border:1px solid transparent;border-radius:6px;padding:8px;margin:0

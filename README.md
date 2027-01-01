@@ -6,7 +6,7 @@ Restore five museum rooms through 104 nonograms and explore another 100 puzzles 
 
 This playtest is designed for desktop and laptop browsers with a mouse or keyboard. Try **How to play** for a practice row. Left-click to fill, right-click to mark and repeat to clear. Use **G** to focus the grid, arrow keys to move, Space to fill and X to mark.
 
-Choose **Listening Room** on the title screen for all 26 recordings and a rotating gallery. Slideshow settings let you hold a picture or change the pace. Spoiler protection starts on. Toggle it off only if you want to see story clues and completed puzzles.
+Choose **Listening Room** on the title screen for all 26 recordings and a rotating gallery. Slideshow settings let you hold a picture or change the pace. Spoiler protection starts on. Toggle it off only if you want to see journal images containing story clues.
 
 Progress stays in this browser. Use **Saved games → Export** before switching devices or clearing site data. Use **Import save** to restore a backup in a new slot.
 
