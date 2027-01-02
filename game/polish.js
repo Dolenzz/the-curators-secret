@@ -36,39 +36,25 @@ function comfortControls(prefs){
  });
  if(!puzzleMode)select('Journal text','printSize',['Standard','Large'],journalLarge()?'Large':'Standard',v=>setJournalLarge(v==='Large'));
 }
-function setupOverlap(){
- $('gridTip').hidden=$('play').hidden;
- $('lesson').open=false;
- $('lesson').ontoggle=()=>{if($('lesson').open)$('closeGuide').scrollIntoView({block:'nearest'})};
- const row=$('overlap'),msg=$('answerRow');
- row.replaceChildren();msg.textContent='Select the square you can fill for sure.';
- document.querySelectorAll('#lesson .fits').forEach((el,i)=>{
-   el.replaceChildren();
-   for(let j=0;j<5;j++){
-     const tile=document.createElement('i');tile.className=(i?j>=2:j<=2)?'ink':'';el.append(tile);
-   }
- });
- for(let i=0;i<5;i++){
-   const b=button(row,'',()=>{
-     msg.textContent=i===2?'Exactly. All three placements cover the middle square. Now look down its column. If the only clue there is 1, mark every other square in that column with an X.':(i<2?'Slide the group to the right.':'Slide the group to the left.')+' That square can be empty. Try again.';
-     b.setAttribute('aria-pressed',i===2);
-     msg.scrollIntoView({block:'nearest'});
-   });
-   b.setAttribute('aria-label','Square '+(i+1));
- }
+function pictureHint(clues,cells,solution){
+ const k=cells.findIndex((v,k)=>v!=='?'&&v!==solution[k]);
+ return k<0?deduction(clues,cells):{k,wrong:true,line:clues[Math.floor(k/(clues.length/2))]};
 }
-function explainMove(h){
+// Pass an isolated board and proof renderer when teaching the same hint in the Workshop.
+function explainMove(h,cells=board,illustrate){
  const {line,k,mark}=h,{ids,clue}=line;
  if(h.wrong)return 'This mark conflicts with the solution. Clear the outlined square.';
  if(!clue[0])return line.name+' has a 0. Every square must be empty. Mark the outlined square with an X.';
- const fits=line.possible.filter(s=>ids.every((id,j)=>board[id]==='?'||board[id]===s[j]));
+ const fits=line.possible.filter(s=>ids.every((id,j)=>cells[id]==='?'||cells[id]===s[j]));
  const pos=ids.indexOf(k),fill=mark==='#';
  let end=pos;
- while(end+1<ids.length&&board[ids[end+1]]==='?'&&fits.every(s=>s[end+1]===mark))end++;
+ while(end+1<ids.length&&cells[ids[end+1]]==='?'&&fits.every(s=>s[end+1]===mark))end++;
  const which=pos===end?'square '+(pos+1):'squares '+(pos+1)+'–'+(end+1);
  const action=(fill?'Fill ':'Mark ')+which+(fill?'.':' with ×.');
- const proof=$('proof');proof.replaceChildren();proof.hidden=false;
+ const proof=illustrate?null:$('proof');
+ if(proof){proof.replaceChildren();proof.hidden=false}
  function strip(text,pattern){
+   if(illustrate)return illustrate(text,pattern,pos,end);
    const caption=document.createElement('span');caption.textContent=text;
    const bar=document.createElement('div');bar.setAttribute('aria-hidden','true');
    [...pattern].forEach((v,i)=>{

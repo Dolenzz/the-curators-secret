@@ -262,8 +262,7 @@ $('again').onclick=()=>isBonus(index)?openBonus(index,true,boardOrigin):openPuzz
 $('hint').onclick=()=>{
   if(drag)return;
   if(!hint){
-    const wrong=board.findIndex((v,k)=>v!=='?'&&v!==answer[k]);
-    hint=wrong>=0?{k:wrong,wrong:true,line:lines[Math.floor(wrong/n)]}:deduction(lines,board);
+    hint=pictureHint(lines,board,answer);
     if(!hint?.line)return resetHint();
     $('message').classList.add('clueText');
     $('message').textContent=hint.line.name+(hint.wrong?' has a misplaced mark.':' has a forced move. Look at the highlighted clues.');

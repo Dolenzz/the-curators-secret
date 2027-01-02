@@ -17,15 +17,6 @@
 #panel.options #prefs label{padding:12px 5px;border-bottom:1px solid #d5b97655}
 #panel.options #prefs button:not(.pref){margin:16px 0 0}
 #panel.options #prefs #slotsBtn{margin-top:26px}
-#lesson{margin:14px auto;color:#ffe2a5}
-#lesson summary{cursor:pointer;text-align:center}
-#lesson p{color:#ffedcc}
-#lesson .fits,#overlap{display:flex}
-#lesson .fits i,#overlap button{display:block;width:min(40px,10vw);height:min(40px,10vw);border:1px solid #987848;background:#ffefce}
-#lesson .fits i{height:22px}
-#overlap button{margin:6px 0;padding:0;border-radius:0;box-shadow:none}
-#lesson .fits .ink,#overlap button[aria-pressed=true]{background:#20564b;box-shadow:inset 0 0 0 2px #ffedcb}
-#answerRow{text-align:center;font-size:16px}
 #board{display:block}
 #stage.focusBoard{width:100vw;height:100dvh;transform:none!important}
 .focusBoard #play:not([hidden]){

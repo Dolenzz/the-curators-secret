@@ -52,10 +52,10 @@ function titleScreen(){
  $('continue').hidden=!started;
  titleChoices(started);
  announceStoreroom();
- $('freeGame').onclick=()=>{
+ $('freeGame').onclick=()=>workshop.offer('Puzzle Mode',()=>{
    if(started||unreadable)return saves(true,true);
    puzzleMode=true;records.mode='puzzle';persist();enterHall();
- };
+ });
  $('continue').onclick=()=>{
    if(puzzleMode)return resumeMuseum();
    if(borrowed.active)return borrowed.resume();
@@ -63,7 +63,7 @@ function titleScreen(){
    if(Number.isInteger(j)&&bookOrder.includes(j)&&j>=0&&!puzzleMode&&unlocked(j)&&!hallRead(j))discovery(j,j>=4?garden:enterHall);
    else enterHall();
  };
- $('newGame').onclick=()=>started||unreadable?saves(true):borrowed.start();
+ $('newGame').onclick=()=>workshop.offer('Story Mode',()=>started||unreadable?saves(true):borrowed.start());
  $('settings').onclick=()=>preferences(true);
  if(unreadable)$('saved').hidden=false;
  $('storage').textContent=unreadable?'Save '+slot+' could not be read. A new game will use a separate save.':persistent?'':'Saving unavailable. Progress lasts only in this tab.';

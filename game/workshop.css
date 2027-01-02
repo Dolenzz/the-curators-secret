@@ -1,0 +1,236 @@
+/* The workshop is a native modal outside the scaled museum stage. */
+#guide{
+ --pad:clamp(16px,3.2vmin,38px);--tile:clamp(23px,4vmin,38px);
+ margin:auto;padding:0;max-width:96vw;width:min(1160px,132vh);max-height:96dvh;
+ overflow:auto;overscroll-behavior:contain;scrollbar-color:#af905a #102d29;
+ border:5px double #ceaa68;border-radius:12px;background:radial-gradient(ellipse at top left,#194e44,#082c2a 60%,#071f22);
+ box-shadow:0 24px 100px #000b,inset 0 0 28px #03191a88;
+ color:var(--cream);font:clamp(16px,2.23vmin,21px)/1.44 'Segoe UI',sans-serif;text-align:left;
+}
+#guide::backdrop{background:#031011c2;backdrop-filter:blur(5px)}
+#guide button{
+ display:flex;align-items:center;justify-content:center;gap:.55em;margin:0;width:auto;padding:.62em .9em;
+ background:linear-gradient(#174842,#0a2d2c);border:1px solid #b99961;border-radius:6px;
+ box-shadow:0 3px 7px #03141155;font:600 .93em/1.25 'Segoe UI',sans-serif;
+}
+#guide button:hover:enabled{filter:brightness(1.16);border-color:#ffde91}
+#guide button:disabled{opacity:.56;box-shadow:none}
+#guide button.gold{color:#32220d;background:var(--foil);font:600 1.1em Georgia,serif;border:2px solid #ffde95;box-shadow:inset 0 0 0 3px #ffdc92,inset 0 0 0 4px #95631f,0 3px 9px #0004}
+#guide button.link{border:0;background:none;box-shadow:none;color:#f1ce90;padding:.3em .5em;font-weight:500;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#dfbd7677}
+#guide button.link:hover{color:white}
+#guide svg{height:1.45em;width:1.45em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#guide header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5em;padding:.7em var(--pad);border-bottom:1px solid #cbad6c93;background:#0522216b}
+#guide header svg{color:#e7bc75}
+#guide header button{justify-self:start;font-size:.88em;padding:.55em .85em}
+#guide #closeGuide{justify-self:end}
+#guide h2,#guide h3{color:#ffedc6;margin:0;font:normal 1.66em/1.14 Georgia,serif;text-wrap:balance}
+#guide h2{text-align:center;outline:none}
+#guide h3{margin:.4em 0 .35em}
+#guide p{margin:.67em 0;text-wrap:pretty}
+#guide small{font:650 .8em/1.3 'Segoe UI',sans-serif;color:#f2c479;letter-spacing:.15em}
+#guide b{color:#ffda92}
+#guide.wInvite{width:29em;text-align:center;padding:calc(var(--pad) * 1.35)}
+#guide.wInvite h2{font-size:1.93em;margin:.45em 0}
+#guide.wInvite p{margin-bottom:1.35em}
+#guide.wInvite button{width:100%;margin:.65em auto 0}
+#guide.wInvite #closeGuide{width:auto}
+#guide.wInvite svg{height:1.1em}
+#guide :is(.wIndex,.wQuick,.wTech,.wLesson){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--pad);padding:var(--pad)}
+#guide .wIndex{grid-template-columns: .97fr 1.15fr}
+#guide .wWelcome{text-align:center;padding:1em .7em}
+#guide .wWelcome h3{font-size:2em}
+#guide .wWelcome button{margin:1em auto 0;width:90%}
+#guide .wChoices,#guide nav{display:grid;gap:.7em}
+#guide .choice{justify-content:start;text-align:left;padding:1em;gap:.9em;font:1.25em Georgia;box-shadow:var(--etch)}
+#guide .choice svg{color:var(--brass);width:1.25em}
+#guide .choice svg:last-child{width:.83em;margin-left:auto}
+#guide .choice em{display:block;font:normal .71em/1.4 'Segoe UI';margin-top:.28em;color:#e1d8bc}
+#guide .wQuick{align-items:start;font-size:.94em}
+#guide .wQuick h3,#guide .wQuick p:first-child{margin-top:0}
+#guide .wQuick>div+div{border-left:1px solid #d8b96f77;padding-left:var(--pad)}
+#guide dl{display:grid;grid-template-columns:auto 1fr;gap:.32em .95em;margin:.8em 0}
+#guide dt{color:var(--brass);font-weight:600}
+#guide dd{margin:0}
+#guide .wTech{grid-template-columns:.64fr 1.45fr;align-items:stretch}
+#guide nav{gap:.38em}
+#guide nav button{justify-content:start;padding:.58em .78em}
+#guide nav [aria-current=true]{background:var(--foil);color:#30230d}
+#guide .wDemo{width:100%;align-self:center;text-align:left}
+#guide .wDemo button{margin:auto}
+#guide .wFits{display:grid;justify-items:center;gap:.2em;margin:.45em 0}
+#guide .wStrip{display:flex;width:max-content;border:1px solid #654426;background:#fff3da}
+#guide .wStrip i{display:grid;place-items:center;width:var(--tile);height:var(--tile);border:1px solid #b5a384;color:#963b2e;font:normal calc(var(--tile)*.8)/1 'Segoe UI'}
+#guide .ink{background:#123e39}
+#guide .wStrip .shared{box-shadow:inset 0 0 0 3px #f6ad34}
+html:not(.lowMotion) #guide .wFits>div{animation:wCompare .87s ease-out calc(.8s * var(--order))}
+@keyframes wCompare{35%,67%{box-shadow:0 0 0 2px #f9c267,0 0 20px #fbcd7244}}
+html:not(.lowMotion) #guide .wFits>div .ink:not(.shared){animation:wPlace .78s ease-out calc(.8s * var(--order)) both}
+@keyframes wPlace{0%{opacity:.48}50%,100%{opacity:1}}
+.lowMotion #guide #wReplay{display:none}
+#guide .wLesson{grid-template-columns:1.04fr 1fr}
+#guide .wPaper{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:#402f1c;background:radial-gradient(#fff8e5,#f3dfb8 70%,#ead09c);
+ box-shadow:0 7px 22px #0006,inset 0 0 28px #9c652c38;
+ border:6px double #956b39;padding:.94em .9em 1em;gap:1em;
+}
+#guide #wBoard{width:100%;aspect-ratio:1;display:grid;grid-template-columns:var(--rim,1.4fr) repeat(var(--n),1fr);grid-template-rows:var(--rim,1.4fr) repeat(var(--n),1fr);container-type:size}
+#guide #wGrid{grid-area:2/2/-1/-1;display:grid;grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr);outline:2px solid #4c3524;position:relative;z-index:1;touch-action:none}
+#guide #wGrid button{
+ min-width:0;min-height:0;display:grid;place-items:center;cursor:crosshair;
+ font:500 calc(57cqw / var(--n))/1 'Segoe UI';border-radius:0;padding:0;
+ border:1px solid #b2a489;box-shadow:none;background:#fff8e6;color:#9b4030;transform:none;filter:none;
+}
+#guide #wGrid .lit{background:#ffdc91}
+#guide #wGrid .ink{background:#103b39}
+#guide #wGrid .target{outline:4px solid #bf502d;outline-offset:-5px}
+#guide #wGrid .divideX{border-left:2px solid #503b28}
+#guide #wGrid .divideY{border-top:2px solid #503b28}
+#guide #wGrid button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 3px #df851f}
+#guide #wGrid button:focus-visible{outline:2px solid #663910;outline-offset:-2px}
+#guide #wBoard:has(.divideX){--rim:1.85fr}
+#guide .wClue{position:relative;display:flex;align-items:center;justify-content:end;font:bold calc(35cqw / var(--n)) 'Segoe UI';line-height:1.02;gap:.22em}
+#guide .wClue.row{padding-right:.37em}
+#guide .wClue.col{padding-bottom:.37em;flex-direction:column}
+#guide .wClue.lit{background:#f9be5f}
+#guide .wClue.done{color:#735e46}
+#guide .wClue.slash span{position:relative}
+#guide .wClue.slash span::after{content:'';position:absolute;top:50%;left:-25%;width:150%;height:2px;transform:rotate(-48deg);background:#8e412c}
+#guide .wLegend{width:100%;display:flex;justify-content:space-evenly;gap:6px;font-size:.88em;font-weight:600}
+#guide .wTalk{min-width:0}
+#guide .wSteps{display:flex;gap:.3em;align-items:center;margin:.5em 0 1em;color:#e1d9c1;font-size:.84em}
+#guide .wSteps span{margin-right:.6em}
+#guide .wSteps i{height:4px;flex:1;background:#ffffff26}
+#guide .wSteps .now{background:#ffd179}
+#guide .wSteps .past{background:#79ba9f}
+#guide .wTask{font-weight:600;color:#ffe0a6;padding:.65em .85em;background:#031c1c88;border-left:3px solid #eebc64}
+#guide .wTask.good{color:#d4f4d0;border-color:#8ad4ac}
+#guide #wNotice:not(:empty){font-size:.93em;color:#ffc49e;margin-top:.5em}
+#guide .wTools,#guide .wAction,#guide footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-top:.8em}
+#guide .wTools button{flex:1;font-size:.89em;padding:.55em 0}
+#guide .wAction button{align-self:stretch}
+#guide .wAction .gold{flex:1}
+#guide footer{border-top:1px solid #bd9c5e88;margin:0;justify-content:center;gap:1em;padding:.55em 0;font-size:.93em}
+#guide.wComplete .wTalk button{width:100%;margin-top:.7em}
+#guide.wComplete .wPaper{padding:2em 1em;gap:1.5em}
+#guide.wComplete .wPaper h3{color:#533318;font-style:italic;margin:0}
+#guide .wArt{display:grid;width:73%;aspect-ratio:1;grid-template-columns:repeat(var(--n),1fr);filter:drop-shadow(0 6px 4px #47241052)}
+#guide .wArt i[style]{background:linear-gradient(145deg,#fff4,transparent 60%,#0002),var(--pigment);box-shadow:inset 2px 2px #fff5,inset -2px -2px #0002;outline:1px solid #55291280}
+html:not(.lowMotion) #guide .wArt{animation:wBloom .9s ease-out}
+@keyframes wBloom{from{opacity:.08;transform:scale(.9)}}
+@media(max-height:740px),(max-width:990px){
+ #guide{width:min(1080px,148vh);--pad:clamp(12px,2.5vmin,19px);font-size:clamp(15px,2.35vmin,17px)}
+ #guide .wLesson{grid-template-columns:min(45%,62vh) 1fr}
+ #guide .wSteps{margin:.3em 0 .55em}
+ #guide header{padding-block:.5em}
+ #guide .wTalk p{margin:.45em 0}
+ #guide .wTalk h3{margin:.28em 0}
+}
+@media(max-height:620px){
+ #guide{font-size:14px;width:96vw;line-height:1.3}
+ #guide .wLesson{grid-template-columns:min(44%,66vh) 1fr}
+ #guide .wSteps{margin-bottom:.25em}
+ #guide .wTask{padding:.4em .6em}
+ #guide .wTools,#guide .wAction{margin-top:.45em}
+ #guide .wPaper{gap:.5em;padding:.6em}
+}
+@media(max-width:720px){
+ #guide header{grid-template-columns:1fr 1fr}
+ #guide header svg{display:none}
+ #guide header h2{grid-column:1/-1;grid-row:1;grid-column-start:1;font-size:1.4em}
+ #guide.wHome header{display:flex;justify-content:space-between}
+ #guide :is(.wLesson,.wTech,.wIndex,.wQuick){grid-template-columns:minmax(0,1fr)}
+ #guide .wPaper{width:min(100%,36vh);margin:auto;padding:.5em;gap:.5em}
+ #guide .wQuick>div+div{border:0;padding:0}
+ #guide .wLegend{font-size:.75em}
+ #guide .wSteps{margin-bottom:.3em}
+ #guide .wTalk h3{font-size:1.32em}
+ #guide .wChoices{font-size:.95em}
+ #guide footer{gap:0;flex-wrap:wrap}
+ #guide .wWelcome{padding:0}
+ #guide .wStrip{--tile:min(8vw,32px)}
+ #guide .wTalk{font-size:.93em}
+ #guide nav{grid-template-columns:1fr 1fr;font-size:.9em}
+}
+
+/* Set each row on a strip of parchment with its own printed clue. */
+#guide .wExample{display:flex;align-items:center;gap:.85em;margin:.55em 0;color:var(--cream);font-weight:400;text-align:left}
+#guide .wSample{display:flex;align-items:center;background:#f2dfb9;color:#35291a;border:2px solid #bb9257;box-shadow:0 3px 6px #0004;padding:.2em .25em .2em 0;flex:none}
+#guide .wSample strong{min-width:2.75em;text-align:center;white-space:pre;word-spacing:.18em;font:bold .98em 'Segoe UI'}
+#guide .wSample .wStrip{margin:0;box-shadow:0 0 0 1px #493722}
+#guide .wSample .wStrip i{font-style:normal;font-weight:600}
+#guide .wSample .wStrip .ink{background:#103b39}
+#guide .wStrip .shared{box-shadow:inset 0 0 0 3px #f8bd54}
+
+#guide .wTech nav{align-content:center}
+
+#guide .wDemo h3{margin-top:0}
+#guide .wDemo .wFits{justify-items:stretch;margin:1em auto;gap:.6em;--tile:clamp(24px,3.7vmin,34px)}
+#guide .wFits .wExample{margin:0}
+#guide .wDemo .wExample span{font-size:.95em}
+#guide .wDemo #wReplay{margin-top:.6em}
+#guide .wTalk .wFits{gap:.28em;margin:.75em 0}
+#guide .wDemo .wTask{font-size:.96em}
+#guide .wTech b,#guide .wTalk b{white-space:pre-wrap}
+#guide .wKey{display:flex;gap:1em;align-items:center;margin:1em 0;font-size:.91em;flex-wrap:wrap}
+#guide .wKey span{display:flex;align-items:center;gap:.42em}
+#guide .wKey i{display:grid;place-items:center;background:#fff5da;color:#943822;border:1px solid #c3ad7e;width:1.4em;height:1.4em;font:600 1.2em/1 'Segoe UI'}
+#guide .wKey .ink{background:#103b39}
+#guide #wGrid button:disabled{opacity:1;cursor:default;pointer-events:none}
+#guide #wGrid .wGem.ink{background:linear-gradient(150deg,#fffc,transparent 52%,#001c2a4d),var(--gem)}
+#guide .wNew{position:relative}
+#guide .wNew::after{content:"";position:absolute;inset:0;background:#ffdc91;pointer-events:none;opacity:0}
+#guide .wGem::after{background:#fff8e6}
+html:not(.lowMotion) #guide .wNew::after{animation:wMark .32s ease-out var(--delay) backwards}
+@keyframes wMark{from{opacity:1}to{opacity:0}}
+#guide #wWhy,#guide .wTalk #wReplay{font-size:.9em;margin:.55em auto 0}
+#guide #wHelp{font-size:.96em;color:#ffe6b6}
+#guide .wHints{padding-left:1.25em;line-height:1.55;margin:.6em 0}
+#guide .wHints li::marker{color:#dfbb7a}
+#guide .wWelcome .link{margin-top:.36em}
+#guide .wTalk .wSample{--tile:clamp(21px,3.15vmin,31px)}
+#guide .wTalk .wExample span{font-size:.87em}
+#guide .wLegend{text-align:center}
+@media(max-width:1050px),(max-height:740px){
+ #guide .wTech{grid-template-columns:.62fr 1.4fr}
+ #guide .wDemo .wFits{--tile:clamp(20px,3.42vmin,27px)}
+ #guide .wTech nav button{padding:.55em .6em}
+ #guide .wTalk .wSample{--tile:clamp(18px,3.05vmin,26px)}
+ #guide .wTech .wExample span{font-size:.91em}
+ #guide .wDemo .wFits{gap:.52em;margin:.74em auto}
+}
+@media(max-height:620px){
+ #guide .wTalk .wFits{display:grid;gap:.18em;margin:.45em auto}
+ #guide .wTalk .wSample{--tile:16px;padding-block:.06em}
+ #guide .wTalk button#wReplay{display:flex}
+ #guide .wTalk .wSteps{margin:0}
+ #guide .wDemo h3{font-size:1.34em}
+ #guide .wDemo .wFits{margin:.5em auto;gap:.3em}
+ #guide .wDemo .wTask{padding:.45em .6em}
+ #guide .wDemo #wReplay{margin-top:.3em}
+ #guide .wHints{line-height:1.32}
+ #guide .wDemo .wSample{padding-block:.08em}
+ #guide .wTech nav button{padding-block:.49em}
+}
+@media(max-width:720px){
+ #guide .wTech{grid-template-columns:minmax(0,1fr)}
+ #guide .wExample{flex-wrap:wrap;gap:.42em}
+ #guide .wDemo .wExample{flex-direction:column;text-align:center}
+ #guide .wSample{--tile:clamp(18px,7vw,27px)}
+ #guide .wKey{gap:.6em}
+}
+
+
+#guide #wLineTag{
+ grid-area:1/1;place-self:center;white-space:nowrap;color:#704218;
+ font:650 calc(19cqw / var(--n)) 'Segoe UI',sans-serif;
+ border-bottom:1px solid #b6874b;padding:.25em .1em;
+}
+@media(max-height:520px){
+ #guide .wTalk .wFits{margin:.3em auto}
+ #guide .wTalk #wWhy,#guide .wTalk #wReplay{padding-block:.1em;margin-top:.35em}
+ #guide .wTalk .wTools,#guide .wTalk .wAction{margin-top:.36em}
+ #guide .wTalk .wAction button{padding-block:.55em}
+ #guide .wTalk #wHelp{margin:.3em 0}
+ #guide .wTalk #wNotice:not(:empty){margin-top:.28em}
+}

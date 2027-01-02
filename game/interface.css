@@ -27,7 +27,7 @@ button:disabled{opacity:.67}
 #home .choices svg:last-child{width:30px;margin-left:auto}
 .choices em{display:block;margin-top:6px;font:22px/1.25 'Segoe UI';color:#e3d7b8}
 #home:not(.returning) .choices #freeGame,#home.returning:not(.museumComplete) .choices #continue,#home.museumComplete .choices #storeTitle,
-#hub #dock .route,#panel #resume,#panel #createSave,#guide #closeGuide,#reveal #nextBoard,#reveal #nextBoard[hidden]+#restore,#panel #hallNext{
+#hub #dock .route,#panel #resume,#panel #createSave,#reveal #nextBoard,#reveal #nextBoard[hidden]+#restore,#panel #hallNext{
  color:#292210;background:var(--foil);box-shadow:var(--bevel);border:2px solid #ffdf9c;text-shadow:none
 }
 #home:not(.returning) #freeGame :is(svg,em),#home.returning:not(.museumComplete) #continue :is(svg,em),#home.museumComplete #storeTitle :is(svg,em),#hub #quickPlay svg,#panel #resume svg{color:#523714}
@@ -141,21 +141,6 @@ button:disabled{opacity:.67}
 #prefs label{padding:21px 12px}
 #prefs input{height:28px}
 #panel.options #prefs button:not(.pref){font-size:26px;padding:13px}
-#guide{margin:auto;width:min(600px,95vw);max-height:94vh;overflow:auto;text-align:left;color:#fff0cf;background:var(--enamel);font:17px/1.4 'Segoe UI';padding:clamp(19px,4vh,34px);border:4px double #e4b970;box-shadow:0 22px 90px #0009;border-radius:10px}
-#guide::backdrop{background:#031416c4}
-#guide h2{font:38px Georgia;margin:7px 0}
-#guide small{font-size:13px;color:#f1c177;letter-spacing:1.6px}
-#guide p{margin:12px 0}
-#guide strong{color:#ffdb8d}
-.example,#practice{display:flex;align-items:center;justify-content:center}
-.example{gap:15px;margin:17px auto 10px}
-#practice{border:2px solid #d5ad72}
-#practice button{width:min(48px,11vw);aspect-ratio:1;padding:0;border-radius:0;border:1px solid #856c49;margin:0;box-shadow:none;background:#ffedc3}
-#practice button[aria-pressed=true]{background:#20564b;box-shadow:inset 0 0 0 2px #ffe9b7}
-#practice button:focus-visible{position:relative;outline:3px solid #de923a;outline-offset:-5px}
-#practice.correct{outline:2px solid #ffc960;outline-offset:3px}
-#practiceText{color:#ffdb93;text-align:center;font-size:16px}
-#guide #closeGuide{padding:11px;margin:18px 0 0;font-size:20px}
 @media(prefers-reduced-motion:no-preference){
  #home:not([hidden]) .title,#home:not([hidden]) #seal{animation:enter .55s ease-out}
  #home .choices button,.card,#stacks button{transition:filter .2s,transform .18s}
@@ -174,7 +159,6 @@ button:disabled{opacity:.67}
 #matches{height:572px}
 #panel #matches button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #matches{grid-template-columns:repeat(4,minmax(0,1fr))}
-#practice button.marked::after{content:"×";font:27px Georgia;color:#873d26}
 #home:has(#storage:not(:empty)) h1{font-size:87px}
 
 #hub .spot span{transition:opacity .15s, transform .15s}
