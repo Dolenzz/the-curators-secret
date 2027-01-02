@@ -200,7 +200,7 @@ const soundscape=(()=>{
    }
    return clips[k];
  }
- function playCue(name,category,gain=1,speed=1,buffer=null){
+ function playCue(name,category,gain=1,speed=1,buffer=null,delay=0){
    if(muted||sleeping||!amount(category)||!gain)return;
    readySound();if(!audioCtx)return;
    const source=audioCtx.createBufferSource(),g=audioCtx.createGain();
@@ -208,7 +208,7 @@ const soundscape=(()=>{
    source.connect(g).connect(group(category));
    const voice={category,source,speed,g,gain};
    voices.add(voice);source.onended=()=>{voices.delete(voice);g.disconnect()};
-   source.start();return voice;
+   source.start(audioCtx.currentTime+delay);return voice;
  }
  function strokeCue(value,dragging=false){
    if(!options.board)return;
@@ -228,8 +228,62 @@ const soundscape=(()=>{
  }
  function committed(before){
    if(complete()){
-     if(!isBonus(index)&&index>=8&&!activeShow&&!pendingGallery&&options.board){readySound();chime(2,'board')}
+     if(!isBonus(index)&&index>=8&&!activeShow&&!pendingGallery&&options.board)finishPicture();
    }else if(options.lines&&options.board&&lines.some(l=>lineDone(l,board)&&!lineDone(l,before)))action('line');
+ }
+ // Reuse the recorded Morpho harp at a lower pitch, independent of film volume.
+ // Decode during play so the last click never waits for a network request.
+ let harp=null,finishVoice=null;
+ function prepareFinish(){
+   if(harp||muted||!amount('board'))return;
+   readySound();if(!audioCtx)return;
+   const bytes=Uint8Array.from(atob(galleryCues.morpho),c=>c.charCodeAt(0));
+   harp=audioCtx.decodeAudioData(bytes.buffer).catch(()=>{harp=null;return null});
+ }
+ function finishPicture(){
+   if(muted||sleeping||!level||!amount('board'))return;
+   prepareFinish();
+   const request=storeRequest;
+   harp?.then(buffer=>{
+     if(request!==storeRequest||zone!=='puzzle'||muted||sleeping||!level||!amount('board'))return;
+     if(!buffer){chime(2,'board');return}
+     endFinish();
+     finishVoice=playCue('harp','board',1.28,.891,buffer,.15);
+     if(!finishVoice)return;
+     finishVoice.source.addEventListener('ended',e=>{
+       if(finishVoice?.source===e.target)endFinish();
+     },{once:true});
+     if(options.music)duckMusic();
+   });
+ }
+ // Keep the song's own fade and the short volume dip independent. During
+ // a track change both sides of the crossfade receive the same multiplier.
+ let dip=1,dipTimer;
+ function applyLevel(r){
+   r.el.volume=r.fader*(r.puzzle?dip:1);
+ }
+ function setDip(value){
+   dip=value;
+   for(const r of Object.values(tracks))if(r.puzzle&&r.fader)applyLevel(r);
+ }
+ function duckMusic(){
+   const start=performance.now();
+   const smooth=x=>x*x*(3-2*x);
+   dipTimer=setInterval(()=>{
+     const ms=performance.now()-start;
+     if(ms>=3000){clearInterval(dipTimer);dipTimer=null;setDip(1);return}
+     const depth=ms<250?smooth(ms/250):ms<1000?1:1-smooth((ms-1000)/2000);
+     setDip(1-.45*depth);
+   },20);
+ }
+ function endFinish(){
+   if(dipTimer){clearInterval(dipTimer);dipTimer=null;setDip(1)}
+   if(finishVoice&&voices.has(finishVoice)){
+     const now=audioCtx.currentTime;
+     finishVoice.g.gain.setTargetAtTime(0,now,.025);
+     finishVoice.source.stop(now+.15);
+   }
+   finishVoice=null;
  }
  const recordings={},loading={};
  const hallParts=[['pane','roof'],['drawerB','deskB'],['catchB','cases'],['gears','stars']];
@@ -325,7 +379,7 @@ const soundscape=(()=>{
      const puzzle=allTracks.includes(k);
      const el=new Audio(puzzle?'game/audio/puzzles/'+k+'.mp3':alternate?'game/audio/whitmore/'+k+'.mp3':original);
      el.volume=0;el.loop=isLoop(k);
-     r=tracks[k]={el,job:null,goal:0,rest:0};
+     r=tracks[k]={el,puzzle,fader:0,job:null,goal:0,rest:0};
      if(alternate||puzzle&&k!=='lamp'&&k!=='autumn')el.addEventListener('error',()=>{
        el.src=original;
        if(r.goal>0)el.play().catch(blocked);
@@ -368,14 +422,15 @@ const soundscape=(()=>{
      }
      el.play().catch(()=>{if(el.paused)blocked()});
    }
-   const initial=el.volume,start=performance.now();
+   const initial=r.fader,start=performance.now();
    const quick=zone==='film'||!!storePhrase||(allTracks.includes(k)&&(!options.music||zone==='puzzle'&&k!==desk));
    const blending=crossfade&&(k===desk||k===crossfade.from);
    const ms=instant?0:blending?crossfade.ms:lab?160:quick?390:target?1900:1400;
    const tick=()=>{
      const progress=ms?Math.min(1,(performance.now()-start)/ms):1;
      const mix=blending?(target?Math.sin(progress*Math.PI/2):1-Math.cos(progress*Math.PI/2)):progress;
-     el.volume=Math.max(0,Math.min(1,initial+(target-initial)*mix));
+     r.fader=Math.max(0,Math.min(1,initial+(target-initial)*mix));
+     applyLevel(r);
      if(progress===1){
        clearInterval(r.job);
        if(!target)el.pause();
@@ -387,6 +442,7 @@ const soundscape=(()=>{
  let titlePaused=false;
  function sync(){
    const silent=!!preview||muted||sleeping||showing||window.frameElement?.hidden;
+   if(finishVoice&&(silent||!level||!amount('board')||zone!=='puzzle'))endFinish();
    const base=silent?0:level/100;
    const puzzleGain=Math.min(1,amount('music')*puzzleVolume/defaults.music);
    if(preview)preview.volume=muted||sleeping?0:level/100*puzzleGain*trim(previewId);
@@ -408,6 +464,7 @@ const soundscape=(()=>{
  }
  function screen(id,context){
    const next=context||(id==='panel'?zone:id==='home'?'welcome':id==='play'||id==='reveal'?'puzzle':'film');
+   if(id==='play'&&!isBonus(index)&&index>=8)prepareFinish();
    if(id!=='reveal'){storeRequest++;stopPhrase()}
    if(zone==='puzzle'&&next!==zone)bookmark();
    zone=next;
